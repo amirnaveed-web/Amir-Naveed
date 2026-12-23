@@ -1,22 +1,55 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amir Naveed – Portfolio</title>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: sans-serif; background: #111; color: #eee; margin: 0; line-height: 1.6; }
-    nav, section { padding: 40px 24px; }
-    nav a { color: #fc0; margin-right: 16px; text-decoration: none; }
-    h1 { font-size: 48px; margin: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir Naveed – Portfolio</title>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0d0d0f; color: #eee; line-height: 1.6; }
+  nav { position: sticky; top: 0; background: #0d0d0f; padding: 16px 8%; }
+  nav a { color: #eee; margin-right: 20px; text-decoration: none; }
+  section { padding: 70px 8%; }
+  h1 { font-size: 3rem; margin: 0; }
+  h2 { font-size: 2.2rem; }
+  em, h1 span, #contact p a { color: #ffb400; }
+  .button { display: inline-block; background: #ffb400; color: #000; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: #1a1a1f; border-radius: 12px; min-height: 160px; display: grid; place-items: center; }
+</style>
 </head>
 <body>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <section><h1>Amir Naveed</h1><p>Welcome to my portfolio.</p></section>
-  <section id="work"><h2>My Work</h2><p>Projects coming soon.</p></section>
-  <section id="about"><h2>About Me</h2><p>Write a few lines about yourself here.</p></section>
-  <section id="contact"><h2>Contact</h2><p>Email: your@email.com</p></section>
+<nav><a href="#work">Work</a><a href="#design">Design</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+
+<section>
+  <h1>Amir <span>Naveed</span></h1>
+  <p>Video Editor &amp; Designer</p>
+  <a class="button" href="#work">View my work</a>
+</section>
+
+<section id="work">
+  <h2>Video <em>Work</em></h2>
+  <div class="grid"><div class="card">Coming soon</div><div class="card">Coming soon</div><div class="card">Coming soon</div></div>
+</section>
+
+<section id="design">
+  <h2>Graphic <em>Design</em></h2>
+  <div class="grid"><div class="card">Coming soon</div><div class="card">Coming soon</div><div class="card">Coming soon</div></div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Hi, I'm Amir Naveed. I create video and design content, and I'm open to new projects.</p>
+  <h3>Skills</h3>
+  <p>Video Editing · Graphic Design</p>
+</section>
+
+<section id="contact">
+  <h2>Let's make <em>something</em></h2>
+  <p>Available for new projects</p>
+  <p>Email: <a href="mailto:amirnaveed.dxb@gmail.com">amirnaveed.dxb@gmail.com</a></p>
+  <p>Phone: <a href="tel:+971556400468">+971 55 6400 468</a></p>
+  <a class="button" href="https://wa.me/971556400468">WhatsApp me</a>
+</section>
 </body>
 </html>
