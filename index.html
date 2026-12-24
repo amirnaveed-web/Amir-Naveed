@@ -111,18 +111,22 @@
   .red { background: var(--red); border-color: var(--red); }
   .red:hover { border-color: var(--red); box-shadow: 0 0 28px rgba(245, 16, 28, 0.55); }
 
-  /* Hero */
+  /* Hero (Full-bleed cover video) */
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
-    display: flex; flex-direction: column; justify-content: flex-start;
-    padding-top: 84px; padding-bottom: 64px;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding-top: 120px; padding-bottom: 72px;
   }
   .hero .cover {
-    display: block;
-    width: 100%; height: auto; max-height: 75vh;
-    object-fit: contain; object-position: center;
-    background: #000; border-radius: 16px;
-    margin-bottom: 32px;
+    position: absolute; inset: 0; z-index: -2;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    background: #000; border-radius: 0;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.35) 45%, #000 100%);
   }
   .hero-sub { max-width: 580px; color: #d4d4d8; font-size: clamp(1.02rem, 1.8vw, 1.2rem); margin: 18px 0 28px; }
 
@@ -356,8 +360,8 @@
     .nav-links.open { max-height: 360px; padding: 14px 5%; }
     .nav-links a { padding: 10px 0; width: 100%; }
     .menu-btn { display: inline-flex; }
-    .hero { padding-top: 84px; }
-    .hero .cover { margin-bottom: 24px; border-radius: 12px; }
+    .hero { min-height: 85vh; padding-top: 96px; padding-bottom: 48px; }
+    .hero .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin-bottom: 0; border-radius: 0; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
