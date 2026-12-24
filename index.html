@@ -18,7 +18,7 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
     margin: 0;
     overflow-x: hidden;
@@ -44,10 +44,10 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 20;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
     padding: 14px 5%;
-    background: rgba(0, 0, 0, 0.82);
+    background: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
   .brand {
     display: inline-flex; align-items: center; gap: 10px;
@@ -82,8 +82,13 @@
     color: #fff; padding: 8px 11px; font: inherit; font-size: 1rem; cursor: pointer;
   }
 
-  /* Typography & Buttons */
-  section { padding: 84px 5%; }
+  /* Sections layered cleanly to prevent overlaps */
+  section {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    padding: 84px 5%;
+  }
   .kicker {
     display: inline-flex; align-items: center; gap: 8px;
     margin: 0 0 14px;
@@ -108,13 +113,14 @@
 
   /* Hero */
   .hero {
-    position: relative; isolation: isolate; min-height: 100vh;
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 100vh;
     display: flex; flex-direction: column; justify-content: flex-end;
-    padding-top: 110px; padding-bottom: 72px;
+    padding-top: 120px; padding-bottom: 72px;
   }
   .hero .cover {
     position: absolute; inset: 0; z-index: -2;
-    width: 100%; height: 100%; object-fit: cover; border-radius: 0;
+    width: 100%; height: 100%; object-fit: contain; background: #000; border-radius: 0;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
@@ -122,35 +128,22 @@
   }
   .hero-sub { max-width: 580px; color: #d4d4d8; font-size: clamp(1.02rem, 1.8vw, 1.2rem); margin: 18px 0 28px; }
 
-  /* Proof Strip & Client Marquee */
+  /* Proof Strip */
   .proof {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
     padding: 0 5% 48px;
     border-bottom: 1px solid var(--border);
   }
   .stats {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
     padding: 28px 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
   .stat strong { display: block; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; color: #fff; }
   .stat span { color: var(--muted); font-size: 0.9rem; }
-
-  .marquee-wrap {
-    margin-top: 28px; overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee-label { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 12px; }
-  .marquee-track {
-    display: flex; width: max-content; gap: 48px;
-    animation: scroll-marquee 24s linear infinite;
-  }
-  .marquee-track span {
-    font-size: 1.08rem; font-weight: 700; color: #a1a1aa; white-space: nowrap; letter-spacing: -0.01em;
-  }
-  .marquee-track span b { color: var(--red); margin-right: 48px; }
-  @keyframes scroll-marquee { to { transform: translateX(-50%); } }
 
   /* Showreel */
   video { display: block; width: 100%; max-width: 1040px; max-height: 80vh; border-radius: 16px; background: var(--surface); }
@@ -215,7 +208,7 @@
   .process-step p { margin: 0; color: var(--muted); font-size: 0.94rem; }
 
   /* About */
-  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; overflow: hidden; }
   #about img { width: 100%; max-height: 90vh; object-fit: contain; border-radius: 16px; }
   #about li::marker { color: var(--red); }
   #about > div, #about > img { opacity: 0; transition: opacity 1s, transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1s; }
@@ -257,7 +250,7 @@
   details.faq-item[open] summary::after { content: "−"; }
   details.faq-item p { margin: 0 0 18px; color: var(--muted); }
 
-  /* Contact (Original SVG Section Preserved) */
+  /* Contact */
   #contact {
     position: relative;
     isolation: isolate;
@@ -303,6 +296,9 @@
 
   /* Footer */
   footer {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
     border-top: 1px solid var(--border);
     padding: 32px 5%;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
@@ -362,8 +358,8 @@
     .nav-links.open { max-height: 360px; padding: 14px 5%; }
     .nav-links a { padding: 10px 0; width: 100%; }
     .menu-btn { display: inline-flex; }
-    .hero { min-height: 0; padding-top: 78px; }
-    .hero .cover { position: static; width: 100%; height: auto; margin-bottom: 24px; border-radius: 12px; }
+    .hero { min-height: 0; padding-top: 90px; }
+    .hero .cover { position: static; width: 100%; height: auto; object-fit: contain; background: #000; margin-bottom: 24px; border-radius: 12px; }
     .hero::after { display: none; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .process-grid { grid-template-columns: 1fr; }
@@ -372,7 +368,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     #about > div, #about > img { opacity: 1; transform: none; filter: none; transition: none; animation: none !important; }
-    .marquee-track { animation: none; }
     #contact .mail, #contact .wa, #contact .wa img { transition: none; }
     #contact .wa:hover, #contact .wa:focus-visible { transform: none; }
   }
@@ -414,24 +409,7 @@
 <div class="proof">
   <div class="stats">
     <div class="stat"><strong>4+</strong><span>Years of experience</span></div>
-    <div class="stat"><strong>Dubai</strong><span>&amp; remote worldwide</span></div>
-    <div class="stat"><strong>6+</strong><span>Video formats &amp; AI</span></div>
-    <div class="stat"><strong>1st cut</strong><span>Revisions included</span></div>
-  </div>
-  <div class="marquee-wrap" aria-label="Brands and companies worked with">
-    <p class="marquee-label">Brands &amp; companies I’ve worked with</p>
-    <div class="marquee-track">
-      <span>Aldar Aljadeed Real Estate<b>·</b></span>
-      <span>Royal BIP Real Estate<b>·</b></span>
-      <span>Sehat Healthcare Management<b>·</b></span>
-      <span>Zibaq Real Estate<b>·</b></span>
-      <span>Techni World<b>·</b></span>
-      <span>Aldar Aljadeed Real Estate<b>·</b></span>
-      <span>Royal BIP Real Estate<b>·</b></span>
-      <span>Sehat Healthcare Management<b>·</b></span>
-      <span>Zibaq Real Estate<b>·</b></span>
-      <span>Techni World<b>·</b></span>
-    </div>
+    <div class="stat"><strong>Dubai</strong><span>Based in the UAE</span></div>
   </div>
 </div>
 
@@ -608,8 +586,8 @@
     </div>
     <div class="process-step">
       <span class="step-num">02</span>
-      <h3>Revisions included</h3>
-      <p>Review the first cut, send your notes, and I refine pacing, graphics, and sound before final export.</p>
+      <h3>Story-first pacing</h3>
+      <p>Every cut, transition, and sound cue is shaped to hold attention from the opening frame to the call to action.</p>
     </div>
     <div class="process-step">
       <span class="step-num">03</span>
@@ -672,12 +650,8 @@
       <p>Yes. Send one or two reference videos and I’ll align the pacing, captions, color, and feel to your brand.</p>
     </details>
     <details class="faq-item">
-      <summary>How do revisions work?</summary>
-      <p>You review the first cut and send timestamped notes. I apply your changes before delivering the final high-resolution exports.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How much does a project cost?</summary>
-      <p>Pricing depends on shoot requirements, video length, and complexity. Send the details on WhatsApp or email and I’ll reply with a clear fixed quote.</p>
+      <summary>What formats do you deliver?</summary>
+      <p>Final exports are delivered in vertical 9:16 for Reels/TikTok/Shorts, 4:5 for feeds, or 16:9 widescreen for YouTube and presentations.</p>
     </details>
   </div>
 </section>
@@ -887,17 +861,11 @@
       .forEach(el => { el.classList.add('wait'); reveal.observe(el); });
   }
 
-  // Progress bar & Hero parallax
+  // Progress bar
   const bar = document.querySelector('.bar');
-  const heroItems = document.querySelectorAll('.hero .kicker, .hero h1, .hero .hero-sub, .hero > div');
   addEventListener('scroll', () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-    if (calm) return;
-    heroItems.forEach(el => {
-      el.style.translate = `0 ${scrollY * 0.22}px`;
-      el.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.8));
-    });
   }, { passive: true });
 </script>
 </body>
