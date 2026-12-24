@@ -121,6 +121,7 @@
   .hero .cover {
     position: absolute; inset: 0; z-index: -2;
     width: 100%; height: 100%;
+    max-width: none; max-height: none;
     object-fit: cover; object-position: center;
     background: #000; border-radius: 0;
   }
@@ -176,9 +177,8 @@
     padding: 3px 9px; border-radius: 99px;
     background: rgba(0, 0, 0, 0.78); font-size: 0.78rem; font-weight: 700;
   }
-  .work-meta { padding: 14px 16px; }
-  .work-meta h3 { margin: 0 0 4px; font-size: 1rem; line-height: 1.3; }
-  .work-meta p { margin: 0; color: var(--muted); font-size: 0.84rem; }
+  .work-meta { padding: 12px 16px; }
+  .work-meta p { margin: 0; color: var(--muted); font-size: 0.86rem; }
 
   /* Services */
   .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
@@ -361,7 +361,12 @@
     .nav-links a { padding: 10px 0; width: 100%; }
     .menu-btn { display: inline-flex; }
     .hero { min-height: 85vh; padding-top: 96px; padding-bottom: 48px; }
-    .hero .cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin-bottom: 0; border-radius: 0; }
+    .hero .cover {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      max-width: none; max-height: none;
+      object-fit: cover; margin-bottom: 0; border-radius: 0;
+    }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
@@ -398,7 +403,6 @@
 
 <section class="hero">
   <video class="cover" src="video%201.mp4" autoplay muted loop playsinline></video>
-  <p class="kicker">Dubai-based videographer · 5+ years</p>
   <h1>Stories that <em>keep</em> you watching.</h1>
   <p class="hero-sub">I turn raw footage and concepts into real estate reels, corporate films, healthcare stories, and AI-powered visual content.</p>
   <div>
@@ -442,7 +446,7 @@
         </video>
         <span class="work-duration">0:30</span>
       </div>
-      <div class="work-meta"><h3>Property Showcase I</h3><p>Real Estate · Vertical Reel</p></div>
+      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="shahzad-2" data-cat="realestate" data-title="Property Showcase II" data-sub="Real Estate · Vertical Reel" data-src="shahzad%202.mp4">
@@ -452,7 +456,7 @@
         </video>
         <span class="work-duration">0:28</span>
       </div>
-      <div class="work-meta"><h3>Property Showcase II</h3><p>Real Estate · Vertical Reel</p></div>
+      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="shahzad-3" data-cat="realestate" data-title="Property Showcase III" data-sub="Real Estate · Vertical Reel" data-src="Shahzad%203.mp4">
@@ -462,7 +466,7 @@
         </video>
         <span class="work-duration">0:35</span>
       </div>
-      <div class="work-meta"><h3>Property Showcase III</h3><p>Real Estate · Vertical Reel</p></div>
+      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="kin-1" data-cat="realestate" data-title="Kin Real Estate Edit" data-sub="Real Estate · Property Tour" data-src="kin%201.mp4">
@@ -472,7 +476,7 @@
         </video>
         <span class="work-duration">0:32</span>
       </div>
-      <div class="work-meta"><h3>Kin Real Estate Edit</h3><p>Real Estate · Property Tour</p></div>
+      <div class="work-meta"><p>Real Estate · Property Tour</p></div>
     </div>
 
     <div class="work" data-id="ai-1" data-cat="ai" data-title="AI Visual Concept I" data-sub="AI · Transformation Reel" data-src="ai%201.mp4">
@@ -482,7 +486,7 @@
         </video>
         <span class="work-duration">0:24</span>
       </div>
-      <div class="work-meta"><h3>AI Visual Concept I</h3><p>AI · Transformation Reel</p></div>
+      <div class="work-meta"><p>AI · Transformation Reel</p></div>
     </div>
 
     <div class="work" data-id="ai-2" data-cat="ai" data-title="AI Visual Concept II" data-sub="AI · Architectural Motion" data-src="ai%202.mp4">
@@ -492,7 +496,7 @@
         </video>
         <span class="work-duration">0:20</span>
       </div>
-      <div class="work-meta"><h3>AI Visual Concept II</h3><p>AI · Architectural Motion</p></div>
+      <div class="work-meta"><p>AI · Architectural Motion</p></div>
     </div>
 
     <div class="work" data-id="ai-3" data-cat="ai" data-title="AI Visual Concept III" data-sub="AI · Creative Visual" data-src="ai%203.mp4">
@@ -502,7 +506,7 @@
         </video>
         <span class="work-duration">0:26</span>
       </div>
-      <div class="work-meta"><h3>AI Visual Concept III</h3><p>AI · Creative Visual</p></div>
+      <div class="work-meta"><p>AI · Creative Visual</p></div>
     </div>
 
     <div class="work" data-id="other-1" data-cat="other" data-title="Creative Edit I" data-sub="Other · Social Reel" data-src="other%201.mp4">
@@ -512,7 +516,7 @@
         </video>
         <span class="work-duration">0:22</span>
       </div>
-      <div class="work-meta"><h3>Creative Edit I</h3><p>Other · Social Reel</p></div>
+      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
 
     <div class="work" data-id="other-2" data-cat="other" data-title="Creative Edit II" data-sub="Other · Social Reel" data-src="other%202.mp4">
@@ -522,7 +526,7 @@
         </video>
         <span class="work-duration">0:25</span>
       </div>
-      <div class="work-meta"><h3>Creative Edit II</h3><p>Other · Social Reel</p></div>
+      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
   </div>
   <p class="empty" hidden>Coming soon.</p>
