@@ -22,6 +22,12 @@
   .button { display: inline-block; padding: 14px 32px; margin: 0 10px 10px 0; border: 1px solid #555; border-radius: 40px; text-decoration: none; font-weight: 700; }
   .red { background: #f5101c; border-color: #f5101c; }
   video { display: block; width: 100%; max-width: 1000px; max-height: 80vh; border-radius: 16px; }
+  @media (max-width: 700px) {
+    .hero { min-height: 0; padding-top: 64px; background: #000; }
+    .hero .cover { position: static; width: 100%; height: auto; object-fit: contain; margin-bottom: 24px; }
+    .hero::after { display: none; }
+    h1 { font-size: 2.6rem; }
+  }
 </style>
 </head>
 <body>
