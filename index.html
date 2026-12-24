@@ -21,6 +21,16 @@
   .button { display: inline-block; padding: 14px 32px; margin: 0 10px 10px 0; border: 1px solid #555; border-radius: 40px; text-decoration: none; font-weight: 700; }
   .red { background: #f5101c; border-color: #f5101c; }
   video { display: block; width: 100%; max-width: 1000px; max-height: 80vh; border-radius: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+  .filters button { font: inherit; color: #fff; background: none; border: 1px solid #333; border-radius: 40px; padding: 10px 22px; cursor: pointer; }
+  .filters button.active { background: #f5101c; border-color: #f5101c; }
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .work { position: relative; margin: 0; cursor: pointer; }
+  .work[hidden] { display: none; }
+  .work video { aspect-ratio: 9/16; max-height: none; object-fit: contain; background: #141416; }
+  .work video:fullscreen { border-radius: 0; background: #000; }
+  .work figcaption { position: absolute; left: 20px; bottom: 16px; font-weight: 700; pointer-events: none; text-shadow: 0 1px 6px #000; }
+  .work figcaption span { display: block; color: #f5101c; font-size: .8rem; }
   #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   #about img { width: 100%; max-height: 90vh; object-fit: contain; }
   .pills { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -42,13 +52,13 @@
 </style>
 </head>
 <body>
-<nav><a href="#showreel">Showreel</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav><a href="#showreel">Showreel</a><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 
 <section class="hero">
   <video class="cover" src="video%201.mp4" autoplay muted loop playsinline></video>
   <h1>Stories that <em>keep</em> you watching.</h1>
   <p>Videographer and video editor based in Dubai.</p>
-  <div><a class="button red" href="#showreel">View my work</a><a class="button" href="#contact">Hire me</a></div>
+  <div><a class="button red" href="#work">View my work</a><a class="button" href="#contact">Hire me</a></div>
 </section>
 
 <section id="showreel">
@@ -59,20 +69,34 @@
   </video>
 </section>
 
+<section id="work">
+  <h2>Video <em>Work</em></h2>
+  <p>Click a video for full screen with sound.</p>
+  <div class="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="realestate">Real Estate</button>
+    <button data-filter="corporate">Corporate</button>
+    <button data-filter="healthcare">Healthcare</button>
+    <button data-filter="fashion">Fashion</button>
+  </div>
+  <div class="works">
+
+    <figure class="work" data-cat="realestate">
+      <video muted loop playsinline preload="metadata">
+        <source src="shahzad%201.mp4" type="video/mp4">
+        <source src="Shahzad%201.mp4" type="video/mp4">
+      </video>
+      <figcaption><span>REAL ESTATE</span>Shahzad 1</figcaption>
+    </figure>
+
+  </div>
+  <p class="empty" hidden>Coming soon.</p>
+</section>
+
 <section id="about">
   <div>
     <h2>About</h2>
-    <p>I'm Amir Naveed, a Dubai-based Videographer with 4+ years of experience in creating impactful visual content.
-
-Real Estate & Corporate Videography
-
-Events & Fashion Films
-
-Medical & Healthcare Videography
-
-Cinematic Storytelling
-
-Creative Video Production</p>
+    <p>I’m Amir Naveed, a videographer and video editor based in Dubai. I shoot and edit video, and I’m open to new projects.</p>
     <div class="pills"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Lightroom</span></div>
   </div>
   <img src="amir%201.jpg" alt="Amir Naveed"
@@ -99,5 +123,35 @@ Creative Video Production</p>
   <p>Phone: <a href="tel:+971556400468">+971 55 6400 468</a></p>
   <a class="button red" href="https://wa.me/971556400468">WhatsApp me</a>
 </section>
+
+<script>
+  const works = document.querySelectorAll('.work');
+  const buttons = document.querySelectorAll('.filters button');
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.toggle('active', b === button));
+    const filter = button.dataset.filter;
+    works.forEach(work => work.hidden = filter !== 'all' && work.dataset.cat !== filter);
+    document.querySelector('.empty').hidden = [...works].some(work => !work.hidden);
+  }));
+
+  const watcher = new IntersectionObserver(items => items.forEach(item => {
+    if (item.isIntersecting) item.target.play().catch(() => {});
+    else item.target.pause();
+  }), { threshold: 0.4 });
+
+  works.forEach(work => {
+    const video = work.querySelector('video');
+    watcher.observe(video);
+    work.addEventListener('click', () => {
+      video.muted = false;
+      video.play();
+      if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+    video.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) video.muted = true; });
+    video.addEventListener('webkitendfullscreen', () => video.muted = true);
+  });
+</script>
 </body>
 </html>
