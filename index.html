@@ -24,14 +24,13 @@
   .filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
   .filters button { font: inherit; color: #fff; background: none; border: 1px solid #333; border-radius: 40px; padding: 10px 22px; cursor: pointer; }
   .filters button.active { background: #f5101c; border-color: #f5101c; }
-  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   .work { cursor: pointer; }
   .work[hidden] { display: none; }
   .work video { aspect-ratio: 9/16; max-height: none; object-fit: contain; background: #141416; }
   .work video:fullscreen { border-radius: 0; background: #000; }
   #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   #about img { width: 100%; max-height: 90vh; object-fit: contain; }
-  #about li { margin-bottom: 6px; }
   #about li::marker { color: #f5101c; }
   .pills { display: flex; flex-wrap: wrap; gap: 12px; }
   .pills span { border: 1px solid #333; border-radius: 40px; padding: 8px 20px; }
@@ -42,12 +41,14 @@
   .job h3, .job h4 { margin: 4px 0; }
   .job h4 { font-weight: 400; }
   .job p { color: #8b8b92; margin-bottom: 0; }
+  @media (max-width: 1000px) { .works { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 700px) {
     .hero { min-height: 0; padding-top: 64px; }
     .hero .cover { position: static; width: 100%; height: auto; margin-bottom: 24px; }
     .hero::after { display: none; }
     h1 { font-size: 2.6rem; }
     #about { grid-template-columns: 1fr; }
+    .works { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   }
 </style>
 </head>
@@ -91,11 +92,11 @@
     <div class="work" data-cat="realestate"><video muted loop playsinline preload="metadata">
       <source src="kin%201.mp4" type="video/mp4"><source src="Kin%201.mp4" type="video/mp4"></video></div>
     <div class="work" data-cat="ai"><video muted loop playsinline preload="metadata">
-      <source src="ai%201.mp4" type="video/mp4"><source src="AI%201.mp4" type="video/mp4"></video></div>
+      <source src="ai%201.mp4" type="video/mp4"><source src="ai1.mp4" type="video/mp4"><source src="Ai%201.mp4" type="video/mp4"><source src="AI%201.mp4" type="video/mp4"></video></div>
     <div class="work" data-cat="ai"><video muted loop playsinline preload="metadata">
-      <source src="ai%202.mp4" type="video/mp4"><source src="AI%202.mp4" type="video/mp4"></video></div>
+      <source src="ai%202.mp4" type="video/mp4"><source src="ai2.mp4" type="video/mp4"><source src="Ai%202.mp4" type="video/mp4"><source src="AI%202.mp4" type="video/mp4"></video></div>
     <div class="work" data-cat="ai"><video muted loop playsinline preload="metadata">
-      <source src="ai%203.mp4" type="video/mp4"><source src="AI%203.mp4" type="video/mp4"></video></div>
+      <source src="ai%203.mp4" type="video/mp4"><source src="ai3.mp4" type="video/mp4"><source src="Ai%203.mp4" type="video/mp4"><source src="AI%203.mp4" type="video/mp4"></video></div>
     <div class="work" data-cat="other"><video muted loop playsinline preload="metadata">
       <source src="other%201.mp4" type="video/mp4"><source src="Other%201.mp4" type="video/mp4"></video></div>
     <div class="work" data-cat="other"><video muted loop playsinline preload="metadata">
