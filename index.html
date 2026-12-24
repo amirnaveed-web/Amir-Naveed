@@ -114,17 +114,15 @@
   /* Hero */
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
-    min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding-top: 120px; padding-bottom: 72px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    padding-top: 84px; padding-bottom: 64px;
   }
   .hero .cover {
-    position: absolute; inset: 0; z-index: -2;
-    width: 100%; height: 100%; object-fit: contain; background: #000; border-radius: 0;
-  }
-  .hero::after {
-    content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.3) 40%, #000 100%);
+    display: block;
+    width: 100%; height: auto; max-height: 75vh;
+    object-fit: contain; object-position: center;
+    background: #000; border-radius: 16px;
+    margin-bottom: 32px;
   }
   .hero-sub { max-width: 580px; color: #d4d4d8; font-size: clamp(1.02rem, 1.8vw, 1.2rem); margin: 18px 0 28px; }
 
@@ -358,9 +356,8 @@
     .nav-links.open { max-height: 360px; padding: 14px 5%; }
     .nav-links a { padding: 10px 0; width: 100%; }
     .menu-btn { display: inline-flex; }
-    .hero { min-height: 0; padding-top: 90px; }
-    .hero .cover { position: static; width: 100%; height: auto; object-fit: contain; background: #000; margin-bottom: 24px; border-radius: 12px; }
-    .hero::after { display: none; }
+    .hero { padding-top: 84px; }
+    .hero .cover { margin-bottom: 24px; border-radius: 12px; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
@@ -397,7 +394,7 @@
 
 <section class="hero">
   <video class="cover" src="video%201.mp4" autoplay muted loop playsinline></video>
-  <p class="kicker">Dubai-based videographer · 4+ years</p>
+  <p class="kicker">Dubai-based videographer · 5+ years</p>
   <h1>Stories that <em>keep</em> you watching.</h1>
   <p class="hero-sub">I turn raw footage and concepts into real estate reels, corporate films, healthcare stories, and AI-powered visual content.</p>
   <div>
@@ -408,7 +405,7 @@
 
 <div class="proof">
   <div class="stats">
-    <div class="stat"><strong>4+</strong><span>Years of experience</span></div>
+    <div class="stat"><strong>5+</strong><span>Years of experience</span></div>
     <div class="stat"><strong>Dubai</strong><span>Based in the UAE</span></div>
   </div>
 </div>
@@ -605,7 +602,7 @@
 <section id="about">
   <div>
     <h2>About</h2>
-    <p>I’m Amir Naveed, a Dubai-based Videographer with 4+ years of experience in creating impactful visual content.</p>
+    <p>I’m Amir Naveed, a Dubai-based Videographer with 5+ years of experience in creating impactful visual content.</p>
     <ul>
       <li>Real Estate &amp; Corporate Videography</li>
       <li>Events &amp; Fashion Films</li>
