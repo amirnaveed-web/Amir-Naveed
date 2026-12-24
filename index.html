@@ -10,7 +10,7 @@
   body { margin: 0; font-family: 'Space Grotesk', sans-serif; background: #000; color: #f4f4f4; line-height: 1.6; }
   a { color: #fff; }
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 18px 5%; background: rgba(0,0,0,.75); }
-  nav a { margin-right: 22px; text-decoration: none; }
+  nav a { display: inline-block; margin-right: 18px; text-decoration: none; }
   section { padding: 80px 5%; }
   .hero { position: relative; isolation: isolate; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; }
   .hero .cover { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; }
@@ -21,6 +21,10 @@
   .button { display: inline-block; padding: 14px 32px; margin: 0 10px 10px 0; border: 1px solid #555; border-radius: 40px; text-decoration: none; font-weight: 700; }
   .red { background: #f5101c; border-color: #f5101c; }
   video { display: block; width: 100%; max-width: 1000px; max-height: 80vh; border-radius: 16px; }
+  #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  #about img { width: 100%; max-height: 90vh; object-fit: contain; }
+  .pills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .pills span { border: 1px solid #333; border-radius: 40px; padding: 8px 20px; }
   .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
   .job { background: #141416; border-radius: 24px; padding: 32px; transition: transform .3s, box-shadow .3s; }
   .job:hover { transform: scale(1.05); box-shadow: 0 0 45px rgba(245,16,28,.55); }
@@ -33,11 +37,12 @@
     .hero .cover { position: static; width: 100%; height: auto; margin-bottom: 24px; }
     .hero::after { display: none; }
     h1 { font-size: 2.6rem; }
+    #about { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<nav><a href="#showreel">Showreel</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<nav><a href="#showreel">Showreel</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 
 <section class="hero">
   <video class="cover" src="video%201.mp4" autoplay muted loop playsinline></video>
@@ -52,6 +57,16 @@
     <source src="Amir%20portfolio.mp4" type="video/mp4">
     <source src="Amir%20Portfolio.mp4" type="video/mp4">
   </video>
+</section>
+
+<section id="about">
+  <div>
+    <h2>About</h2>
+    <p>I’m Amir Naveed, a videographer and video editor based in Dubai. I shoot and edit video, and I’m open to new projects.</p>
+    <div class="pills"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Lightroom</span></div>
+  </div>
+  <img src="amir%201.jpg" alt="Amir Naveed"
+       onerror="const next = {jpg:'jpeg', jpeg:'png', png:'JPG'}[this.src.split('.').pop()]; if (next) this.src = 'amir%201.' + next;">
 </section>
 
 <section id="experience">
