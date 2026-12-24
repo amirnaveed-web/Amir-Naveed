@@ -25,14 +25,14 @@
   .filters button { font: inherit; color: #fff; background: none; border: 1px solid #333; border-radius: 40px; padding: 10px 22px; cursor: pointer; }
   .filters button.active { background: #f5101c; border-color: #f5101c; }
   .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
-  .work { position: relative; margin: 0; cursor: pointer; }
+  .work { cursor: pointer; }
   .work[hidden] { display: none; }
   .work video { aspect-ratio: 9/16; max-height: none; object-fit: contain; background: #141416; }
   .work video:fullscreen { border-radius: 0; background: #000; }
-  .work figcaption { position: absolute; left: 20px; bottom: 16px; font-weight: 700; pointer-events: none; text-shadow: 0 1px 6px #000; }
-  .work figcaption span { display: block; color: #f5101c; font-size: .8rem; }
   #about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   #about img { width: 100%; max-height: 90vh; object-fit: contain; }
+  #about li { margin-bottom: 6px; }
+  #about li::marker { color: #f5101c; }
   .pills { display: flex; flex-wrap: wrap; gap: 12px; }
   .pills span { border: 1px solid #333; border-radius: 40px; padding: 8px 20px; }
   .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
@@ -78,17 +78,21 @@
     <button data-filter="corporate">Corporate</button>
     <button data-filter="healthcare">Healthcare</button>
     <button data-filter="fashion">Fashion</button>
+    <button data-filter="other">Other</button>
   </div>
   <div class="works">
-
-    <figure class="work" data-cat="realestate">
-      <video muted loop playsinline preload="metadata">
-        <source src="shahzad%201.mp4" type="video/mp4">
-        <source src="Shahzad%201.mp4" type="video/mp4">
-      </video>
-      <figcaption><span>REAL ESTATE</span>Shahzad 1</figcaption>
-    </figure>
-
+    <div class="work" data-cat="realestate"><video muted loop playsinline preload="metadata">
+      <source src="shahzad%201.mp4" type="video/mp4"><source src="Shahzad%201.mp4" type="video/mp4"></video></div>
+    <div class="work" data-cat="realestate"><video muted loop playsinline preload="metadata">
+      <source src="shahzad%202.mp4" type="video/mp4"><source src="Shahzad%202.mp4" type="video/mp4"></video></div>
+    <div class="work" data-cat="realestate"><video muted loop playsinline preload="metadata">
+      <source src="Shahzad%203.mp4" type="video/mp4"><source src="shahzad%203.mp4" type="video/mp4"></video></div>
+    <div class="work" data-cat="realestate"><video muted loop playsinline preload="metadata">
+      <source src="kin%201.mp4" type="video/mp4"><source src="Kin%201.mp4" type="video/mp4"></video></div>
+    <div class="work" data-cat="other"><video muted loop playsinline preload="metadata">
+      <source src="other%201.mp4" type="video/mp4"><source src="Other%201.mp4" type="video/mp4"></video></div>
+    <div class="work" data-cat="other"><video muted loop playsinline preload="metadata">
+      <source src="other%202.mp4" type="video/mp4"><source src="Other%202.mp4" type="video/mp4"></video></div>
   </div>
   <p class="empty" hidden>Coming soon.</p>
 </section>
@@ -96,7 +100,14 @@
 <section id="about">
   <div>
     <h2>About</h2>
-    <p>I’m Amir Naveed, a videographer and video editor based in Dubai. I shoot and edit video, and I’m open to new projects.</p>
+    <p>I’m Amir Naveed, a Dubai-based Videographer with 4+ years of experience in creating impactful visual content.</p>
+    <ul>
+      <li>Real Estate &amp; Corporate</li>
+      <li>Events &amp; Fashion Films</li>
+      <li>Medical &amp; Healthcare</li>
+      <li>Cinematic Storytelling</li>
+      <li>Creative Video Production</li>
+    </ul>
     <div class="pills"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Lightroom</span></div>
   </div>
   <img src="amir%201.jpg" alt="Amir Naveed"
