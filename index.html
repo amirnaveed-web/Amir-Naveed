@@ -129,7 +129,6 @@
     transform: translate3d(0, 24px, 0) scale(0.88) rotate(var(--rot, 0deg));
     transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
                 transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
   }
   section.in-view .sec-icon {
     opacity: var(--icon-opacity, 0.11);
@@ -190,7 +189,7 @@
   }
   .red:hover { border-color: rgba(255,255,255,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 30px rgba(245, 16, 28, 0.55); }
 
-  /* Hero (Full-bleed cover video on PC) */
+  /* Hero */
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
     background: var(--bg);
@@ -213,10 +212,7 @@
 
   /* Proof Strip */
   .proof {
-    position: relative;
-    z-index: 1;
-    background: transparent;
-    padding: 0 5% 48px;
+    position: relative; z-index: 1; background: transparent; padding: 0 5% 48px;
   }
   .stats {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
@@ -255,7 +251,7 @@
   .filters button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.45); }
 
   /* Liquid Glass Video Cards */
-  .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; touch-action: pan-y; }
   .work {
     cursor: pointer; border-radius: 22px; overflow: hidden;
     background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.03) 100%);
@@ -270,8 +266,8 @@
   .work:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 0 34px rgba(245, 16, 28, 0.35); }
   .work.pressing { transform: scale(0.94); border-color: var(--red); }
   .work[hidden] { display: none; }
-  .work-media { position: relative; background: #141416; }
-  .work video { aspect-ratio: 9/16; max-height: none; object-fit: cover; border-radius: 0; pointer-events: none; }
+  .work-media { position: relative; background: linear-gradient(160deg, #1b1b20 0%, #0d0d10 100%); aspect-ratio: 9/16; overflow: hidden; }
+  .work video { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; pointer-events: none; }
   .work-duration {
     position: absolute; bottom: 10px; right: 10px;
     padding: 4px 10px; border-radius: 99px;
@@ -365,11 +361,8 @@
 
   /* Contact */
   #contact {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--bg);
-    text-align: center;
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--bg); text-align: center;
     padding: clamp(88px, 12vw, 140px) 24px;
   }
   #contact .bg {
@@ -412,11 +405,9 @@
 
   /* Footer */
   footer {
-    position: relative;
-    z-index: 1;
+    position: relative; z-index: 1;
     background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid rgba(255,255,255,0.12);
     padding: 32px 5%;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
@@ -426,14 +417,13 @@
   .footer-links a { color: #d4d4d8; text-decoration: none; }
   .footer-links a:hover { color: var(--red); }
 
-  /* iPhone-style Liquid Glass Popup (80% on Hold, 80% + Top Controls on Quick Tap) */
+  /* iPhone-style Liquid Glass Popup */
   .ios-popup {
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
     padding: 16px;
     background: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
     pointer-events: none;
     transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
                 backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
@@ -441,119 +431,65 @@
   }
   .ios-popup.active {
     background: rgba(0, 0, 0, 0.68);
-    backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
     pointer-events: auto;
   }
   .ios-popup-card {
     position: relative;
-    width: min(80vw, 480px);
-    height: 80vh;
-    border-radius: 30px;
-    overflow: hidden;
-    background: #000;
+    width: min(80vw, 480px); height: 80vh;
+    border-radius: 30px; overflow: hidden; background: #000;
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.16);
-    transform: scale(0.72);
-    opacity: 0;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.28s ease;
+    transform: scale(0.72); opacity: 0;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
   }
-  .ios-popup.active .ios-popup-card {
-    transform: scale(1);
-    opacity: 1;
-  }
+  .ios-popup.active .ios-popup-card { transform: scale(1); opacity: 1; }
   .ios-popup-card video {
-    width: 100%; height: 100%;
-    max-width: none; max-height: none;
-    object-fit: cover; border-radius: 0;
-    background: #000; cursor: pointer;
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    object-fit: cover; border-radius: 0; background: #000; cursor: pointer;
   }
   .ios-popup-hint {
     position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
     padding: 7px 16px; border-radius: 99px;
     background: rgba(20, 20, 24, 0.55);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.22);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 0.78rem; font-weight: 500;
-    pointer-events: none;
-    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.95); font-size: 0.78rem; font-weight: 500;
+    pointer-events: none; white-space: nowrap;
   }
 
   /* Quick-tap mode: 80% screen with icon-only top control bar + native controls */
   .ios-popup-topbar {
-    display: none;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 8px 12px;
+    display: none; flex-shrink: 0; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 8px 12px;
     background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
-  .ios-popup-controls-group {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .ios-popup-controls-group { display: flex; align-items: center; gap: 8px; }
   .ios-popup-btn {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: 50%;
+    width: 34px; height: 34px; padding: 0; border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.28);
     background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
-    color: #fff;
-    display: inline-grid;
-    place-items: center;
-    cursor: pointer;
+    color: #fff; display: inline-grid; place-items: center; cursor: pointer;
   }
-  .ios-popup-btn svg {
-    width: 16px;
-    height: 16px;
-    display: block;
-  }
+  .ios-popup-btn svg { width: 16px; height: 16px; display: block; }
   .ios-popup.fullscreen {
-    padding: 16px;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    padding: 16px; background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
   }
   .ios-popup.fullscreen .ios-popup-card {
-    width: min(90vw, 480px);
-    height: 80vh;
-    max-width: 90vw;
-    max-height: 80vh;
-    display: flex;
-    flex-direction: column;
-    border-radius: 24px;
-    background: #0a0a0c;
+    width: min(90vw, 480px); height: 80vh; max-width: 90vw; max-height: 80vh;
+    display: flex; flex-direction: column; border-radius: 24px; background: #0a0a0c;
   }
-  .ios-popup.fullscreen .ios-popup-topbar {
-    display: flex;
-  }
+  .ios-popup.fullscreen .ios-popup-topbar { display: flex; }
   .ios-popup.fullscreen .ios-popup-card video {
-    flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    object-fit: contain;
-    display: block;
+    flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
+    max-width: none; max-height: none; object-fit: contain; display: block;
   }
-  .ios-popup.fullscreen .ios-popup-hint {
-    display: none;
-  }
-  .ios-popup-close {
-    font-size: 1.35rem;
-    line-height: 1;
-  }
+  .ios-popup.fullscreen .ios-popup-hint { display: none; }
+  .ios-popup-close { font-size: 1.35rem; line-height: 1; }
 
   .wait { opacity: 0; }
 
@@ -562,26 +498,22 @@
     .process-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 760px) {
+    body { background-attachment: scroll; }
     nav { top: 10px; width: 94%; padding: 9px 14px; }
     .nav-links {
       position: fixed; top: 68px; left: 3%; right: 3%;
-      flex-direction: column; align-items: flex-start; gap: 0;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(24,24,28,0.88), rgba(12,12,15,0.86));
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      flex-direction: column; align-items: flex-start; gap: 0; border-radius: 22px;
+      background: rgba(16, 16, 20, 0.96);
       border: 1px solid rgba(255,255,255,0.16);
       padding: 0 20px; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none;
       transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease;
     }
     .nav-links.open { max-height: 360px; padding: 14px 20px; opacity: 1; pointer-events: auto; }
-    .nav-links a { padding: 10px 0; width: 100%; }
-    .menu-btn { display: inline-flex; }
+    .nav-links a { padding: 10px 0; width: 100%; min-height: 44px; display: flex; align-items: center; }
+    .menu-btn { display: inline-flex; min-height: 42px; align-items: center; }
     .hero { min-height: 0; padding-top: 86px; padding-bottom: 48px; }
     .hero .cover {
-      position: static;
-      width: 100%; height: auto;
-      max-width: none; max-height: none;
+      position: static; width: 100%; height: auto; max-width: none; max-height: none;
       object-fit: contain; margin-bottom: 24px; border-radius: 16px;
     }
     .hero::after { display: none; }
@@ -589,6 +521,12 @@
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
     .works { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .work, .service-card, .process-step, .job, details.faq-item, .filters button {
+      backdrop-filter: none; -webkit-backdrop-filter: none;
+      background: rgba(18, 18, 22, 0.92);
+      box-shadow: none;
+    }
+    .filters button.active { background: #dc0c18; }
     .ios-popup:not(.fullscreen) .ios-popup-card { width: 80vw; height: 80vh; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -661,7 +599,7 @@
   <div class="works">
     <div class="work" data-id="shahzad-1" data-cat="realestate" data-src="shahzad%201.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="shahzad%201.mp4" type="video/mp4"><source src="Shahzad%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:30</span>
@@ -671,7 +609,7 @@
 
     <div class="work" data-id="shahzad-2" data-cat="realestate" data-src="shahzad%202.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="shahzad%202.mp4" type="video/mp4"><source src="Shahzad%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:28</span>
@@ -681,7 +619,7 @@
 
     <div class="work" data-id="shahzad-3" data-cat="realestate" data-src="Shahzad%203.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="Shahzad%203.mp4" type="video/mp4"><source src="shahzad%203.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:35</span>
@@ -691,7 +629,7 @@
 
     <div class="work" data-id="kin-1" data-cat="realestate" data-src="kin%201.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="kin%201.mp4" type="video/mp4"><source src="Kin%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:32</span>
@@ -701,7 +639,7 @@
 
     <div class="work" data-id="ai-1" data-cat="ai" data-src="ai%201.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="ai%201.mp4" type="video/mp4"><source src="ai1.mp4" type="video/mp4"><source src="Ai%201.mp4" type="video/mp4"><source src="AI%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:24</span>
@@ -711,7 +649,7 @@
 
     <div class="work" data-id="ai-2" data-cat="ai" data-src="ai%202.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="ai%202.mp4" type="video/mp4"><source src="ai2.mp4" type="video/mp4"><source src="Ai%202.mp4" type="video/mp4"><source src="AI%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:20</span>
@@ -721,7 +659,7 @@
 
     <div class="work" data-id="ai-3" data-cat="ai" data-src="ai%203.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="ai%203.mp4" type="video/mp4"><source src="ai3.mp4" type="video/mp4"><source src="Ai%203.mp4" type="video/mp4"><source src="AI%203.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:26</span>
@@ -731,7 +669,7 @@
 
     <div class="work" data-id="other-1" data-cat="other" data-src="other%201.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="other%201.mp4" type="video/mp4"><source src="Other%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:22</span>
@@ -741,7 +679,7 @@
 
     <div class="work" data-id="other-2" data-cat="other" data-src="other%202.mp4">
       <div class="work-media">
-        <video muted loop playsinline preload="metadata">
+        <video autoplay muted loop playsinline preload="metadata">
           <source src="other%202.mp4" type="video/mp4"><source src="Other%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:25</span>
@@ -902,39 +840,11 @@
 </section>
 
 <section id="contact" aria-labelledby="contact-heading">
-  <svg
-    class="bg"
-    viewBox="0 0 1000 400"
-    preserveAspectRatio="xMidYMid slice"
-    fill="none"
-    stroke="#fff"
-    stroke-width="4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <!-- photo camera -->
-    <g transform="translate(65 55) rotate(-12)">
-      <rect y="20" width="130" height="85" rx="12" />
-      <path d="M35 20l12-20h36l12 20" />
-      <circle cx="65" cy="62" r="27" />
-    </g>
-    <!-- video camera -->
-    <g transform="translate(800 55) rotate(10)">
-      <rect width="100" height="70" rx="10" />
-      <path d="M100 25l45-22v64l-45-22z" />
-    </g>
-    <!-- clapperboard -->
-    <g transform="translate(105 255) rotate(8)">
-      <rect y="30" width="130" height="80" rx="6" />
-      <path d="M0 30V5h130v25M25 5L10 30M65 5L50 30M105 5L90 30" />
-    </g>
-    <!-- lens aperture -->
-    <g transform="translate(865 295)">
-      <circle r="60" />
-      <circle r="28" />
-      <path d="M0-60L24-14M52-30L24 14M52 30L0 28M0 60L-24 14M-52 30L-24-14M-52-30L0-28" />
-    </g>
+  <svg class="bg" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g transform="translate(65 55) rotate(-12)"><rect y="20" width="130" height="85" rx="12" /><path d="M35 20l12-20h36l12 20" /><circle cx="65" cy="62" r="27" /></g>
+    <g transform="translate(800 55) rotate(10)"><rect width="100" height="70" rx="10" /><path d="M100 25l45-22v64l-45-22z" /></g>
+    <g transform="translate(105 255) rotate(8)"><rect y="30" width="130" height="80" rx="6" /><path d="M0 30V5h130v25M25 5L10 30M65 5L50 30M105 5L90 30" /></g>
+    <g transform="translate(865 295)"><circle r="60" /><circle r="28" /><path d="M0-60L24-14M52-30L24 14M52 30L0 28M0 60L-24 14M-52 30L-24-14M-52-30L0-28" /></g>
   </svg>
 
   <h2 id="contact-heading">Let’s make <em>something</em></h2>
@@ -942,25 +852,14 @@
 
   <div class="actions">
     <a class="contact-link" href="mailto:amirnaveed.dxb@gmail.com">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
       <span>amirnaveed.dxb@gmail.com</span>
     </a>
     <a class="contact-link" href="tel:+971556400468">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
       <span>+971 55 6400 468</span>
     </a>
-    <a
-      class="button red wa"
-      href="https://wa.me/971556400468"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp at +971 55 6400 468"
-    >
+    <a class="button red wa" href="https://wa.me/971556400468" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp at +971 55 6400 468">
       <img src="https://cdn.simpleicons.org/whatsapp/white" alt="" width="22" height="22" />
       <span>WhatsApp +971 55 6400 468</span>
     </a>
@@ -995,6 +894,7 @@
 
 <script>
   const works = document.querySelectorAll('.work');
+  const cardVideos = [...document.querySelectorAll('.work video')];
   const buttons = document.querySelectorAll('.filters button');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rise = (el, delay) => el.animate(
@@ -1016,6 +916,40 @@
     menuBtn.textContent = '☰';
   }));
 
+  // Keep all card videos playing muted continuously (like showreel)
+  function playMutedCards(except = null) {
+    cardVideos.forEach(v => {
+      if (v === except) return;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      if (v.paused) v.play().catch(() => {});
+    });
+  }
+
+  // Mobile poster/frame fallback so cards never stay blank if autoplay is delayed
+  works.forEach(work => {
+    const v = work.querySelector('video');
+    if (!v || v.getAttribute('poster')) return;
+    let captured = false;
+    const capturePoster = () => {
+      if (captured || !v.videoWidth || !v.videoHeight) return;
+      try {
+        const c = document.createElement('canvas');
+        c.width = 360;
+        c.height = Math.round(360 * (v.videoHeight / v.videoWidth));
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        v.poster = c.toDataURL('image/jpeg', 0.72);
+        captured = true;
+      } catch (_) {}
+    };
+    v.addEventListener('loadedmetadata', () => {
+      if (v.duration > 0.2 && v.paused) v.currentTime = Math.min(0.1, v.duration * 0.05);
+    }, { once: true });
+    v.addEventListener('seeked', capturePoster, { once: true });
+    v.addEventListener('loadeddata', capturePoster, { once: true });
+  });
+
   // Filtering
   function applyFilter(filter) {
     buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
@@ -1025,20 +959,12 @@
       work.classList.remove('wait');
       if (!calm) rise(work, i * 60);
     });
+    playMutedCards();
   }
   buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
   document.querySelectorAll('[data-jump]').forEach(link => {
     link.addEventListener('click', () => applyFilter(link.dataset.jump));
   });
-
-  // Helper: pause all other videos (except hero cover)
-  function pauseAllVideos(except = null) {
-    document.querySelectorAll('video').forEach(v => {
-      if (v !== except && !v.classList.contains('cover')) {
-        v.pause();
-      }
-    });
-  }
 
   const popup = document.getElementById('iosPopup');
   const popupVideo = document.getElementById('iosPopupVideo');
@@ -1062,8 +988,16 @@
     popupMute.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
   }
 
+  const showreelVideo = document.querySelector('#showreel video');
+  if (showreelVideo) {
+    showreelVideo.addEventListener('play', () => {
+      popupVideo.pause();
+      playMutedCards();
+    });
+  }
+
   function openPopup(src, mode = 'hold') {
-    pauseAllVideos(popupVideo);
+    if (showreelVideo) showreelVideo.pause();
     if (navigator.vibrate) navigator.vibrate(15);
 
     popupVideo.src = src;
@@ -1095,6 +1029,7 @@
     popupVideo.removeAttribute('controls');
     popupVideo.controls = false;
     document.body.style.overflow = '';
+    playMutedCards();
     setTimeout(() => {
       if (!popup.classList.contains('active')) {
         popupVideo.removeAttribute('src');
@@ -1125,8 +1060,6 @@
     closePopup();
   });
 
-  // In 80% hold mode: tap video or backdrop to stop & close.
-  // In quick-tap 80% mode: tap backdrop or × button to close.
   popup.addEventListener('click', e => {
     if (!popup.classList.contains('fullscreen') || e.target === popup) {
       closePopup();
@@ -1137,12 +1070,6 @@
     if (e.key === 'Escape' && popup.classList.contains('active')) closePopup();
   });
 
-  // Pause others if the showreel starts playing
-  const showreelVideo = document.querySelector('#showreel video');
-  if (showreelVideo) {
-    showreelVideo.addEventListener('play', () => pauseAllVideos(showreelVideo));
-  }
-
   works.forEach(work => {
     const cardVideo = work.querySelector('video');
     let didLongPress = false;
@@ -1150,14 +1077,15 @@
     let startX = 0;
     let startY = 0;
 
-    cardVideo.addEventListener('play', () => pauseAllVideos(cardVideo));
+    cardVideo.addEventListener('play', () => {
+      cardVideo.muted = true;
+    });
 
     const cancelHold = () => {
       work.classList.remove('pressing');
       clearTimeout(holdTimer);
     };
 
-    // Touch & hold (~100ms) -> 80% iPhone-style popup with sound
     work.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       didLongPress = false;
@@ -1187,7 +1115,6 @@
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
 
-    // Quick touch (single tap) -> 80% player with icon top bar + native controls
     work.addEventListener('click', () => {
       if (didLongPress) {
         didLongPress = false;
@@ -1196,6 +1123,12 @@
       openPopup(work.dataset.src, 'full');
     });
   });
+
+  playMutedCards();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) playMutedCards();
+  });
+  addEventListener('touchstart', () => playMutedCards(), { passive: true, once: true });
 
   // About reveal
   new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('shown', e.isIntersecting)),
@@ -1214,7 +1147,7 @@
       .forEach(el => { el.classList.add('wait'); reveal.observe(el); });
   }
 
-  // Per-section large ambient icons (2–3 per section) that show & disappear on scroll
+  // Per-section large ambient icons (fade & drift on scroll)
   (() => {
     const sections = document.querySelectorAll('#showreel, #work, #services, #process, #about, #experience, #faq');
     if (!sections.length) return;
@@ -1239,7 +1172,7 @@
       entries.forEach(entry => {
         entry.target.classList.toggle('in-view', entry.isIntersecting);
       });
-    }, { threshold: 0.18 });
+    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
 
     let g = 0;
     sections.forEach((sec, idx) => {
@@ -1261,7 +1194,7 @@
         el.style.setProperty('--rot', `${Math.round(rand(-18, 18))}deg`);
         el.style.setProperty('--dur', `${rand(anim === 'anim-spin' ? 24 : 9, anim === 'anim-spin' ? 38 : 16).toFixed(1)}s`);
         el.style.setProperty('--delay', `${(-rand(0, 6)).toFixed(1)}s`);
-        el.style.setProperty('--icon-opacity', rand(0.08, 0.14).toFixed(2));
+        el.style.setProperty('--icon-opacity', (isMobile ? rand(0.13, 0.2) : rand(0.08, 0.14)).toFixed(2));
         layer.appendChild(el);
       });
 
