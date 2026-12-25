@@ -459,7 +459,7 @@
 
 <section id="work">
   <h2>Video <em>Work</em></h2>
-  <p class="section-lead">Touch &amp; hold any video to pop it open with sound. Tap again to stop.</p>
+  <p class="section-lead">Tap to play inline. Touch &amp; hold any video to pop it open with sound; tap again to stop.</p>
   <div class="filters">
     <button class="active" data-filter="all">All</button>
     <button data-filter="realestate">Real Estate</button>
@@ -821,7 +821,7 @@
     else item.target.pause();
   }), { threshold: 0.35 });
 
-  // iPhone-style Touch & Hold (Long Press) Popup
+  // iPhone-style Touch & Hold (160ms) Popup + Normal Quick-Tap Inline Play/Mute
   const popup = document.getElementById('iosPopup');
   const popupVideo = document.getElementById('iosPopupVideo');
   let holdTimer = null;
@@ -855,25 +855,63 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && popup.classList.contains('active')) closePopup(); });
 
   works.forEach(work => {
-    watcher.observe(work.querySelector('video'));
-    const startHold = () => {
-      work.classList.add('pressing');
-      clearTimeout(holdTimer);
-      holdTimer = setTimeout(() => {
-        work.classList.remove('pressing');
-        openPopup(work.dataset.src);
-      }, 380);
-    };
+    const cardVideo = work.querySelector('video');
+    let didLongPress = false;
+    let moved = false;
+    let startX = 0;
+    let startY = 0;
+
+    watcher.observe(cardVideo);
+
     const cancelHold = () => {
       work.classList.remove('pressing');
       clearTimeout(holdTimer);
     };
 
-    work.addEventListener('pointerdown', startHold);
+    work.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      didLongPress = false;
+      moved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      work.classList.add('pressing');
+      clearTimeout(holdTimer);
+
+      holdTimer = setTimeout(() => {
+        if (moved) return;
+        didLongPress = true;
+        work.classList.remove('pressing');
+        openPopup(work.dataset.src);
+      }, 160);
+    });
+
+    work.addEventListener('pointermove', e => {
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+        moved = true;
+        cancelHold();
+      }
+    });
+
     work.addEventListener('pointerup', cancelHold);
     work.addEventListener('pointerleave', cancelHold);
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
+
+    work.addEventListener('click', () => {
+      if (didLongPress) {
+        didLongPress = false;
+        return;
+      }
+      if (cardVideo.paused) {
+        cardVideo.muted = false;
+        cardVideo.play().catch(() => {
+          cardVideo.muted = true;
+          cardVideo.play().catch(() => {});
+        });
+      } else {
+        cardVideo.muted = !cardVideo.muted;
+      }
+    });
   });
 
   // About reveal
