@@ -426,7 +426,7 @@
   .footer-links a { color: #d4d4d8; text-decoration: none; }
   .footer-links a:hover { color: var(--red); }
 
-  /* iPhone-style Liquid Glass Popup (80% on Hold, 90% + Controls on Quick Tap) */
+  /* iPhone-style Liquid Glass Popup (80% on Hold, 80% + Top Controls on Quick Tap) */
   .ios-popup {
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
@@ -482,15 +482,41 @@
     white-space: nowrap;
   }
 
-  /* Quick-tap mode: 90% screen with dedicated top close bar + native controls */
+  /* Quick-tap mode: 80% screen with icon-only top control bar + native controls */
   .ios-popup-topbar {
     display: none;
     flex-shrink: 0;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 8px;
     padding: 8px 12px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ios-popup-controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ios-popup-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+    color: #fff;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .ios-popup-btn svg {
+    width: 16px;
+    height: 16px;
+    display: block;
   }
   .ios-popup.fullscreen {
     padding: 16px;
@@ -500,9 +526,9 @@
   }
   .ios-popup.fullscreen .ios-popup-card {
     width: min(90vw, 480px);
-    height: 90vh;
+    height: 80vh;
     max-width: 90vw;
-    max-height: 90vh;
+    max-height: 80vh;
     display: flex;
     flex-direction: column;
     border-radius: 24px;
@@ -525,20 +551,8 @@
     display: none;
   }
   .ios-popup-close {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
-    color: #fff;
     font-size: 1.35rem;
     line-height: 1;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
   }
 
   .wait { opacity: 0; }
@@ -968,7 +982,11 @@
 <div class="ios-popup" id="iosPopup" aria-hidden="true">
   <div class="ios-popup-card" id="iosPopupCard">
     <div class="ios-popup-topbar">
-      <button class="ios-popup-close" id="iosPopupClose" type="button" aria-label="Close video">×</button>
+      <div class="ios-popup-controls-group">
+        <button class="ios-popup-btn" id="iosPopupPlay" type="button" aria-label="Pause video"></button>
+        <button class="ios-popup-btn" id="iosPopupMute" type="button" aria-label="Mute video"></button>
+      </div>
+      <button class="ios-popup-btn ios-popup-close" id="iosPopupClose" type="button" aria-label="Close video">×</button>
     </div>
     <video id="iosPopupVideo" playsinline loop></video>
     <span class="ios-popup-hint" id="iosPopupHint">Tap to stop</span>
@@ -1025,7 +1043,24 @@
   const popup = document.getElementById('iosPopup');
   const popupVideo = document.getElementById('iosPopupVideo');
   const popupClose = document.getElementById('iosPopupClose');
+  const popupPlay = document.getElementById('iosPopupPlay');
+  const popupMute = document.getElementById('iosPopupMute');
   let holdTimer = null;
+
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+  const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  function syncPopupButtons() {
+    const paused = popupVideo.paused;
+    popupPlay.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+    popupPlay.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+
+    const muted = popupVideo.muted;
+    popupMute.innerHTML = muted ? ICON_MUTE : ICON_SOUND;
+    popupMute.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+  }
 
   function openPopup(src, mode = 'hold') {
     pauseAllVideos(popupVideo);
@@ -1035,6 +1070,7 @@
     popupVideo.currentTime = 0;
     popupVideo.muted = false;
     popupVideo.volume = 1;
+    syncPopupButtons();
 
     if (mode === 'full') {
       popup.classList.add('fullscreen');
@@ -1067,13 +1103,30 @@
     }, 380);
   }
 
+  popupPlay.addEventListener('click', e => {
+    e.stopPropagation();
+    if (popupVideo.paused) popupVideo.play().catch(() => {});
+    else popupVideo.pause();
+    syncPopupButtons();
+  });
+
+  popupMute.addEventListener('click', e => {
+    e.stopPropagation();
+    popupVideo.muted = !popupVideo.muted;
+    syncPopupButtons();
+  });
+
+  popupVideo.addEventListener('play', syncPopupButtons);
+  popupVideo.addEventListener('pause', syncPopupButtons);
+  popupVideo.addEventListener('volumechange', syncPopupButtons);
+
   popupClose.addEventListener('click', e => {
     e.stopPropagation();
     closePopup();
   });
 
   // In 80% hold mode: tap video or backdrop to stop & close.
-  // In quick-tap 90% mode: tap backdrop or × button to close.
+  // In quick-tap 80% mode: tap backdrop or × button to close.
   popup.addEventListener('click', e => {
     if (!popup.classList.contains('fullscreen') || e.target === popup) {
       closePopup();
@@ -1134,7 +1187,7 @@
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
 
-    // Quick touch (single tap) -> 90% player with top close bar + native controls
+    // Quick touch (single tap) -> 80% player with icon top bar + native controls
     work.addEventListener('click', () => {
       if (didLongPress) {
         didLongPress = false;
