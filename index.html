@@ -426,7 +426,7 @@
   .footer-links a { color: #d4d4d8; text-decoration: none; }
   .footer-links a:hover { color: var(--red); }
 
-  /* iPhone-style Liquid Glass Popup (80% on Hold, Fitted Topbar + Controls on Quick Tap) */
+  /* iPhone-style Liquid Glass Popup (80% on Hold, 90% + Controls on Quick Tap) */
   .ios-popup {
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
@@ -482,39 +482,42 @@
     white-space: nowrap;
   }
 
-  /* Quick-tap mode: dedicated top bar so close × and native controls never overlap */
+  /* Quick-tap mode: 90% screen with dedicated top close bar + native controls */
   .ios-popup-topbar {
     display: none;
+    flex-shrink: 0;
     align-items: center;
     justify-content: flex-end;
-    padding: 8px 10px;
+    padding: 8px 12px;
     background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
   .ios-popup.fullscreen {
     padding: 16px;
-    background: rgba(0, 0, 0, 0.82);
+    background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(22px) saturate(180%);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
   }
   .ios-popup.fullscreen .ios-popup-card {
-    width: auto;
-    height: auto;
-    max-width: 92vw;
+    width: min(90vw, 480px);
+    height: 90vh;
+    max-width: 90vw;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
-    border-radius: 22px;
+    border-radius: 24px;
     background: #0a0a0c;
   }
   .ios-popup.fullscreen .ios-popup-topbar {
     display: flex;
   }
   .ios-popup.fullscreen .ios-popup-card video {
-    width: auto;
-    height: auto;
-    max-width: 92vw;
-    max-height: 82vh;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
     object-fit: contain;
     display: block;
   }
@@ -1070,7 +1073,7 @@
   });
 
   // In 80% hold mode: tap video or backdrop to stop & close.
-  // In quick-tap mode: tap backdrop or × button to close.
+  // In quick-tap 90% mode: tap backdrop or × button to close.
   popup.addEventListener('click', e => {
     if (!popup.classList.contains('fullscreen') || e.target === popup) {
       closePopup();
@@ -1131,7 +1134,7 @@
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
 
-    // Quick touch (single tap) -> fitted player with top close bar + native controls
+    // Quick touch (single tap) -> 90% player with top close bar + native controls
     work.addEventListener('click', () => {
       if (didLongPress) {
         didLongPress = false;
