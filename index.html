@@ -330,7 +330,7 @@
   .footer-links a { color: #d4d4d8; text-decoration: none; }
   .footer-links a:hover { color: var(--red); }
 
-  /* iPhone-style Popup (80% on Hold, Full Screen + Controls on Quick Tap) */
+  /* iPhone-style Popup (80% on Hold, 90% + Controls & Close Button on Quick Tap) */
   .ios-popup {
     position: fixed; inset: 0; z-index: 60;
     display: flex; align-items: center; justify-content: center;
@@ -384,21 +384,28 @@
     white-space: nowrap;
   }
 
-  /* Full Screen Mode (Quick Tap) */
+  /* 90% Screen Mode with Controls & Close Button (Quick Tap) */
   .ios-popup.fullscreen {
-    padding: 0;
-    background: #000;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
   .ios-popup.fullscreen .ios-popup-card {
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    max-height: none;
-    border-radius: 0;
-    box-shadow: none;
+    width: 90vw;
+    height: 90vh;
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 20px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    background: #000;
   }
   .ios-popup.fullscreen .ios-popup-card video {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    position: relative;
+    z-index: 1;
   }
   .ios-popup.fullscreen .ios-popup-hint {
     display: none;
@@ -406,14 +413,14 @@
   .ios-popup-close {
     display: none;
     position: absolute;
-    top: 18px;
-    right: 18px;
-    z-index: 2;
-    width: 40px;
-    height: 40px;
+    top: 12px;
+    right: 12px;
+    z-index: 10;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(0, 0, 0, 0.78);
     color: #fff;
     font-size: 1.5rem;
     line-height: 1;
@@ -565,7 +572,7 @@
 
 <section id="work">
   <h2>Video <em>Work</em></h2>
-  <p class="section-lead">Tap for full screen with controls &amp; sound. Touch &amp; hold to preview in 80% popup; tap again to stop.</p>
+  <p class="section-lead">Tap to open with controls &amp; sound (90% screen). Touch &amp; hold to preview in 80% popup; tap again to stop.</p>
   <div class="filters">
     <button class="active" data-filter="all">All</button>
     <button data-filter="realestate">Real Estate</button>
@@ -875,7 +882,7 @@
   </div>
 </footer>
 
-<!-- iPhone-style Popup (80% on Hold, Full Screen + Controls on Quick Tap) -->
+<!-- iPhone-style Popup (80% on Hold, 90% + Controls & Close Button on Quick Tap) -->
 <div class="ios-popup" id="iosPopup" aria-hidden="true">
   <div class="ios-popup-card" id="iosPopupCard">
     <button class="ios-popup-close" id="iosPopupClose" type="button" aria-label="Close video">×</button>
@@ -947,9 +954,11 @@
 
     if (mode === 'full') {
       popup.classList.add('fullscreen');
-      popupVideo.controls = true; // duration bar + volume + play/pause
+      popupVideo.setAttribute('controls', '');
+      popupVideo.controls = true;
     } else {
       popup.classList.remove('fullscreen');
+      popupVideo.removeAttribute('controls');
       popupVideo.controls = false;
     }
 
@@ -963,6 +972,7 @@
     popupVideo.pause();
     popup.classList.remove('active', 'fullscreen');
     popup.setAttribute('aria-hidden', 'true');
+    popupVideo.removeAttribute('controls');
     popupVideo.controls = false;
     document.body.style.overflow = '';
     setTimeout(() => {
@@ -979,7 +989,7 @@
   });
 
   // In 80% hold mode: tap video or backdrop to stop & close.
-  // In full screen mode: tap backdrop or × button to close (so native controls keep working).
+  // In 90% mode: tap backdrop or × button to close (so native controls keep working).
   popup.addEventListener('click', e => {
     if (!popup.classList.contains('fullscreen') || e.target === popup) {
       closePopup();
@@ -1010,7 +1020,7 @@
       clearTimeout(holdTimer);
     };
 
-    // Touch & hold (~160ms) -> 80% iPhone-style popup with sound
+    // Touch & hold (~100ms) -> 80% iPhone-style popup with sound
     work.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       didLongPress = false;
@@ -1025,7 +1035,7 @@
         didLongPress = true;
         work.classList.remove('pressing');
         openPopup(work.dataset.src, 'hold');
-      }, 160);
+      }, 100);
     });
 
     work.addEventListener('pointermove', e => {
@@ -1040,7 +1050,7 @@
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
 
-    // Quick touch (single tap) -> full screen with volume + duration bar
+    // Quick touch (single tap) -> 90% screen with volume + duration bar + close button
     work.addEventListener('click', () => {
       if (didLongPress) {
         didLongPress = false;
