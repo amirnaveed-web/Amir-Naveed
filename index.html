@@ -204,6 +204,7 @@
     object-fit: cover; object-position: center;
     background: #000; border-radius: 0;
   }
+  .hero .cover-mobile { display: none; }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: linear-gradient(180deg, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.35) 45%, #000 100%);
@@ -621,6 +622,8 @@
       -webkit-mask-image: none;
       mask-image: none;
     }
+    .hero .cover-desktop { display: none; }
+    .hero .cover-mobile { display: block; }
     .hero::after {
       display: block;
       background:
@@ -678,9 +681,14 @@
 </nav>
 
 <section class="hero">
-  <video id="heroCoverVideo" class="cover" autoplay muted loop playsinline webkit-playsinline preload="auto">
+  <video id="heroCoverDesktop" class="cover cover-desktop" autoplay muted loop playsinline webkit-playsinline preload="auto">
     <source src="cover%201.mp4" type="video/mp4">
     <source src="Cover%201.mp4" type="video/mp4">
+  </video>
+  <video id="heroCoverMobile" class="cover cover-mobile" autoplay muted loop playsinline webkit-playsinline preload="auto">
+    <source src="cover%20mobile.mp4" type="video/mp4">
+    <source src="Cover%20mobile.mp4" type="video/mp4">
+    <source src="Cover%20Mobile.mp4" type="video/mp4">
   </video>
   <h1>Stories that <em>keep</em> you watching.</h1>
   <p class="hero-sub">I turn raw footage and concepts into real estate reels, corporate films, healthcare stories, and AI-powered visual content.</p>
@@ -1001,16 +1009,25 @@
   addEventListener('pageshow', resetToTop);
   if (!location.hash) resetToTop();
 
-  const heroCover = document.getElementById('heroCoverVideo');
+  const heroCovers = [...document.querySelectorAll('.hero .cover')];
   const playHeroCover = () => {
-    if (!heroCover) return;
-    heroCover.muted = true;
-    heroCover.defaultMuted = true;
-    heroCover.playsInline = true;
-    heroCover.play().catch(() => {});
+    const isMobile = matchMedia('(max-width: 760px)').matches;
+    heroCovers.forEach(v => {
+      const shouldPlay = isMobile
+        ? v.classList.contains('cover-mobile')
+        : v.classList.contains('cover-desktop');
+      if (shouldPlay) {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        if (v.paused) v.play().catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
   };
-  if (heroCover) {
-    ['loadedmetadata', 'canplay', 'pageshow'].forEach(ev => addEventListener(ev, playHeroCover, { passive: true }));
+  if (heroCovers.length) {
+    ['loadedmetadata', 'canplay', 'pageshow', 'resize'].forEach(ev => addEventListener(ev, playHeroCover, { passive: true }));
     addEventListener('touchstart', playHeroCover, { passive: true, once: true });
     playHeroCover();
   }
