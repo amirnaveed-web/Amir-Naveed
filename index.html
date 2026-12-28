@@ -460,25 +460,33 @@
                 -webkit-backdrop-filter 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .ios-popup.active {
-    background: rgba(0, 0, 0, 0.68);
+    background: rgba(0, 0, 0, 0.78);
     backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
     pointer-events: auto;
   }
   .ios-popup-card {
     position: relative;
-    width: min(80vw, 480px); height: 80vh;
+    width: min(92vw, 460px); height: min(86vh, 820px);
+    display: flex; flex-direction: column;
     border-radius: 30px; overflow: hidden; background: #000;
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.16);
     transform: scale(0.72); opacity: 0;
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
   }
   .ios-popup.active .ios-popup-card { transform: scale(1); opacity: 1; }
+  .ios-popup-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #000;
+    overflow: hidden;
+  }
   .ios-popup-card video {
     width: 100%; height: 100%; max-width: none; max-height: none;
     object-fit: cover; border-radius: 0; background: #000; cursor: pointer;
   }
   .ios-popup-hint {
-    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
     padding: 7px 16px; border-radius: 99px;
     background: rgba(20, 20, 24, 0.55);
     backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -488,7 +496,64 @@
     pointer-events: none; white-space: nowrap;
   }
 
-  /* Quick-tap mode: 80% screen with icon-only top control bar + native controls */
+  /* Bottom dock matching reference circular glass buttons */
+  .ios-popup-dock {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px 16px;
+    background: linear-gradient(180deg, #070709 0%, #000 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ios-popup-meta {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .ios-popup-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .ios-popup-sub {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .ios-popup-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .ios-ctrl-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(24, 24, 28, 0.78);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: #fff;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .ios-ctrl-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .ios-ctrl-btn:active { transform: scale(0.94); }
+  .ios-ctrl-btn svg { width: 18px; height: 18px; display: block; }
+
+  /* Quick-tap mode: icon-only top control bar + native controls */
   .ios-popup-topbar {
     display: none; flex-shrink: 0; align-items: center; justify-content: space-between;
     gap: 8px; padding: 8px 12px;
@@ -509,14 +574,9 @@
     padding: 16px; background: rgba(0, 0, 0, 0.85);
     backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
   }
-  .ios-popup.fullscreen .ios-popup-card {
-    width: min(90vw, 480px); height: 80vh; max-width: 90vw; max-height: 80vh;
-    display: flex; flex-direction: column; border-radius: 24px; background: #0a0a0c;
-  }
   .ios-popup.fullscreen .ios-popup-topbar { display: flex; }
   .ios-popup.fullscreen .ios-popup-card video {
-    flex: 1 1 auto; min-height: 0; width: 100%; height: 100%;
-    max-width: none; max-height: none; object-fit: contain; display: block;
+    object-fit: contain;
   }
   .ios-popup.fullscreen .ios-popup-hint { display: none; }
   .ios-popup-close { font-size: 1.35rem; line-height: 1; }
@@ -541,19 +601,39 @@
     .nav-links.open { max-height: 360px; padding: 14px 20px; opacity: 1; pointer-events: auto; }
     .nav-links a { padding: 10px 0; width: 100%; min-height: 44px; display: flex; align-items: center; }
     .menu-btn { display: inline-flex; min-height: 42px; align-items: center; }
-    .hero { min-height: 0; padding-top: 86px; padding-bottom: 48px; }
+    .hero {
+      min-height: 100svh;
+      height: 100svh;
+      justify-content: flex-end;
+      padding-top: 88px;
+      padding-bottom: 36px;
+    }
     .hero .cover {
-      position: relative;
-      display: block;
-      width: 100%; height: auto; max-width: none; max-height: 62vh;
-      object-fit: cover; margin-bottom: 24px; border-radius: 16px;
-      -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
-      mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      border-radius: 0;
+      object-fit: cover;
+      object-position: center;
+      -webkit-mask-image: none;
+      mask-image: none;
     }
     .hero::after {
       display: block;
-      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 68%, #000 100%);
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.14) 0%,
+          rgba(0, 0, 0, 0.32) 38%,
+          rgba(0, 0, 0, 0.84) 74%,
+          #000 100%
+        );
     }
+    .hero h1 { font-size: clamp(2.35rem, 10.5vw, 3.4rem); }
+    .hero-sub { margin: 12px 0 20px; font-size: 0.98rem; }
     .stats { grid-template-columns: repeat(2, 1fr); padding: 20px 22px; }
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
@@ -564,7 +644,8 @@
       box-shadow: none;
     }
     .filters button.active { background: #dc0c18; }
-    .ios-popup:not(.fullscreen) .ios-popup-card { width: 80vw; height: 80vh; }
+    .ios-popup-card { width: 94vw; height: 86svh; border-radius: 24px; }
+    .ios-ctrl-btn { width: 40px; height: 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #about > div, #about > img { opacity: 1; transform: none; filter: none; transition: none; animation: none !important; }
@@ -597,7 +678,7 @@
 </nav>
 
 <section class="hero">
-  <video class="cover" autoplay muted loop playsinline>
+  <video id="heroCoverVideo" class="cover" autoplay muted loop playsinline webkit-playsinline preload="auto">
     <source src="cover%201.mp4" type="video/mp4">
     <source src="Cover%201.mp4" type="video/mp4">
   </video>
@@ -790,46 +871,10 @@
   <h2>One creator for <em>every</em> format</h2>
   <p class="section-lead">Send raw footage, a property brief, or an idea. I handle shooting, editing, sound design, and final exports.</p>
   <div class="services-grid">
-    <div class="service-card">
-      <h3>Real Estate</h3>
-      <p>Luxury property walkthroughs, agent reels, and launch promos built to drive inquiries across Dubai.</p>
-      <ul>
-        <li>9:16, 4:5 &amp; 16:9 exports</li>
-        <li>Speed ramps, color &amp; sound design</li>
-        <li>Ready for Instagram, TikTok &amp; ads</li>
-      </ul>
-      <a class="service-link" href="#work" data-jump="realestate">See real estate edits →</a>
-    </div>
-    <div class="service-card">
-      <h3>Reels &amp; Paid Social</h3>
-      <p>High-retention short-form edits with crisp pacing, dynamic captions, and hook variations for testing.</p>
-      <ul>
-        <li>Hook variations for ad performance</li>
-        <li>Clean, on-brand animated captions</li>
-        <li>Batch delivery for content calendars</li>
-      </ul>
-      <a class="service-link" href="#work" data-jump="all">See reel edits →</a>
-    </div>
-    <div class="service-card">
-      <h3>AI &amp; Motion Visuals</h3>
-      <p>Architectural transformations, 3D map animations, and AI-assisted marketing visuals for standout campaigns.</p>
-      <ul>
-        <li>Before-and-after renovation reels</li>
-        <li>Composite property &amp; location visuals</li>
-        <li>Kinetic titles &amp; motion graphics</li>
-      </ul>
-      <a class="service-link" href="#work" data-jump="ai">See AI edits →</a>
-    </div>
-    <div class="service-card">
-      <h3>Corporate &amp; Healthcare</h3>
-      <p>Brand films, clinic promotions, events, and patient stories told clearly with cinematic polish.</p>
-      <ul>
-        <li>Interviews, B-roll &amp; story structure</li>
-        <li>Event highlights &amp; fashion films</li>
-        <li>Consistent brand look &amp; lower thirds</li>
-      </ul>
-      <a class="service-link" href="#work" data-jump="corporate">See corporate work →</a>
-    </div>
+    <div class="service-card"><h3>Real Estate</h3><p>Luxury property walkthroughs, agent reels, and launch promos built to drive inquiries across Dubai.</p><ul><li>9:16, 4:5 &amp; 16:9 exports</li><li>Speed ramps, color &amp; sound design</li><li>Ready for Instagram, TikTok &amp; ads</li></ul><a class="service-link" href="#work" data-jump="realestate">See real estate edits →</a></div>
+    <div class="service-card"><h3>Reels &amp; Paid Social</h3><p>High-retention short-form edits with crisp pacing, dynamic captions, and hook variations for testing.</p><ul><li>Hook variations for ad performance</li><li>Clean, on-brand animated captions</li><li>Batch delivery for content calendars</li></ul><a class="service-link" href="#work" data-jump="all">See reel edits →</a></div>
+    <div class="service-card"><h3>AI &amp; Motion Visuals</h3><p>Architectural transformations, 3D map animations, and AI-assisted marketing visuals for standout campaigns.</p><ul><li>Before-and-after renovation reels</li><li>Composite property &amp; location visuals</li><li>Kinetic titles &amp; motion graphics</li></ul><a class="service-link" href="#work" data-jump="ai">See AI edits →</a></div>
+    <div class="service-card"><h3>Corporate &amp; Healthcare</h3><p>Brand films, clinic promotions, events, and patient stories told clearly with cinematic polish.</p><ul><li>Interviews, B-roll &amp; story structure</li><li>Event highlights &amp; fashion films</li><li>Consistent brand look &amp; lower thirds</li></ul><a class="service-link" href="#work" data-jump="corporate">See corporate work →</a></div>
   </div>
 </section>
 
@@ -837,26 +882,10 @@
   <p class="kicker">Working together</p>
   <h2>What you can <em>expect</em></h2>
   <div class="process-grid">
-    <div class="process-step">
-      <span class="step-num">01</span>
-      <h3>Clear communication</h3>
-      <p>Fast updates on WhatsApp or email so you always know where your shoot or edit stands.</p>
-    </div>
-    <div class="process-step">
-      <span class="step-num">02</span>
-      <h3>Story-first pacing</h3>
-      <p>Every cut, transition, and sound cue is shaped to hold attention from the opening frame to the call to action.</p>
-    </div>
-    <div class="process-step">
-      <span class="step-num">03</span>
-      <h3>Ready to post</h3>
-      <p>Captions, sound mix, color grade, and aspect ratios optimized for every platform you publish on.</p>
-    </div>
-    <div class="process-step">
-      <span class="step-num">04</span>
-      <h3>Consistent branding</h3>
-      <p>Fonts, colors, and visual tone stay cohesive across every video so your feed looks like one brand.</p>
-    </div>
+    <div class="process-step"><span class="step-num">01</span><h3>Clear communication</h3><p>Fast updates on WhatsApp or email so you always know where your shoot or edit stands.</p></div>
+    <div class="process-step"><span class="step-num">02</span><h3>Story-first pacing</h3><p>Every cut, transition, and sound cue is shaped to hold attention from the opening frame to the call to action.</p></div>
+    <div class="process-step"><span class="step-num">03</span><h3>Ready to post</h3><p>Captions, sound mix, color grade, and aspect ratios optimized for every platform you publish on.</p></div>
+    <div class="process-step"><span class="step-num">04</span><h3>Consistent branding</h3><p>Fonts, colors, and visual tone stay cohesive across every video so your feed looks like one brand.</p></div>
   </div>
 </section>
 
@@ -865,29 +894,20 @@
     <h2>About</h2>
     <p>I’m Amir Naveed, a Dubai-based Videographer with 5+ years of experience in creating impactful visual content.</p>
     <ul>
-      <li>Real Estate &amp; Corporate Videography</li>
-      <li>Events &amp; Fashion Films</li>
-      <li>Medical &amp; Healthcare Videography</li>
-      <li>Cinematic Storytelling</li>
-      <li>Creative Video Production</li>
+      <li>Real Estate &amp; Corporate Videography</li><li>Events &amp; Fashion Films</li><li>Medical &amp; Healthcare Videography</li><li>Cinematic Storytelling</li><li>Creative Video Production</li>
     </ul>
     <div class="pills"><span>Premiere Pro</span><span>After Effects</span><span>Photoshop</span><span>Lightroom</span></div>
   </div>
-  <img src="amir%201.jpg" alt="Amir Naveed"
-       onerror="const next = {jpg:'jpeg', jpeg:'png', png:'JPG'}[this.src.split('.').pop()]; if (next) this.src = 'amir%201.' + next; else this.onerror = null;">
+  <img src="amir%201.jpg" alt="Amir Naveed" onerror="const next = {jpg:'jpeg', jpeg:'png', png:'JPG'}[this.src.split('.').pop()]; if (next) this.src = 'amir%201.' + next; else this.onerror = null;">
 </section>
 
 <section id="experience">
   <h2>Experience</h2>
   <div class="jobs">
-    <div class="job"><span>2025 – Present</span><h3>Creative Head</h3><h4>Aldar Aljadeed Real Estate, Dubai</h4>
-      <p>Creative direction, video production, property marketing, social media content, and digital campaigns.</p></div>
-    <div class="job"><span>2023 – 2025</span><h3>Videographer &amp; Video Editor</h3><h4>Royal BIP Real Estate, Dubai</h4>
-      <p>Property videography, photography, video editing, and promotional content for residential and commercial properties.</p></div>
-    <div class="job"><span>2023 – 2024</span><h3>Videographer &amp; Video Editor (Freelance)</h3><h4>Sehat Healthcare Management</h4>
-      <p>Healthcare videos, patient stories, clinic promotions, and visual storytelling.</p></div>
-    <div class="job"><span>2022 – 2023</span><h3>Videographer &amp; Video Editor</h3><h4>Zibaq Real Estate</h4>
-      <p>Real estate photography, cinematic property videos, and marketing content.</p></div>
+    <div class="job"><span>2025 – Present</span><h3>Creative Head</h3><h4>Aldar Aljadeed Real Estate, Dubai</h4><p>Creative direction, video production, property marketing, social media content, and digital campaigns.</p></div>
+    <div class="job"><span>2023 – 2025</span><h3>Videographer &amp; Video Editor</h3><h4>Royal BIP Real Estate, Dubai</h4><p>Property videography, photography, video editing, and promotional content for residential and commercial properties.</p></div>
+    <div class="job"><span>2023 – 2024</span><h3>Videographer &amp; Video Editor (Freelance)</h3><h4>Sehat Healthcare Management</h4><p>Healthcare videos, patient stories, clinic promotions, and visual storytelling.</p></div>
+    <div class="job"><span>2022 – 2023</span><h3>Videographer &amp; Video Editor</h3><h4>Zibaq Real Estate</h4><p>Real estate photography, cinematic property videos, and marketing content.</p></div>
   </div>
 </section>
 
@@ -895,42 +915,15 @@
   <p class="kicker">FAQ</p>
   <h2>Questions, <em>answered</em></h2>
   <div class="faq-list">
-    <details class="faq-item">
-      <summary>What do you need from me to start?</summary>
-      <p>Your shoot location and preferred date in Dubai (or raw footage if it’s an edit-only project), plus a quick note on the goal and where the video will be posted.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Do you handle both filming and editing?</summary>
-      <p>Yes. I take care of planning, on-location filming, lighting, audio, color grading, sound design, and final editing from start to finish.</p>
-    </details>
-    <details class="faq-item">
-      <summary>What camera gear and equipment do you shoot with?</summary>
-      <p>I shoot with professional cinema/mirrorless cameras, gimbals for smooth walkthroughs, wireless mics for crisp interviews, and portable lighting for clean indoor results.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How far in advance should I book a shoot in Dubai?</summary>
-      <p>Booking 3–7 days ahead is ideal to lock in your date and lighting window, though last-minute shoots can often be arranged depending on availability.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How long does a typical shoot take?</summary>
-      <p>Most property tours and social media shoots take 1.5 to 3 hours. Larger corporate, clinic, or event productions are scheduled as half-day or full-day shoots.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can you direct on-camera talent or real estate agents?</summary>
-      <p>Definitely. I guide posing, pacing, camera movement, and delivery on set so anyone on camera feels relaxed and natural.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Do you film outside Dubai?</summary>
-      <p>Yes—I’m based in Dubai and available for shoots across the UAE, including Abu Dhabi and Sharjah, with travel arranged in advance.</p>
-    </details>
-    <details class="faq-item">
-      <summary>How do I send my footage for edit-only projects?</summary>
-      <p>Share a Google Drive, Dropbox, or WeTransfer link via WhatsApp or email.</p>
-    </details>
-    <details class="faq-item">
-      <summary>Can you match a style we already use?</summary>
-      <p>Yes. Send one or two reference videos and I’ll align the pacing, captions, color, and feel to your brand.</p>
-    </details>
+    <details class="faq-item"><summary>What do you need from me to start?</summary><p>Your shoot location and preferred date in Dubai (or raw footage if it’s an edit-only project), plus a quick note on the goal and where the video will be posted.</p></details>
+    <details class="faq-item"><summary>Do you handle both filming and editing?</summary><p>Yes. I take care of planning, on-location filming, lighting, audio, color grading, sound design, and final editing from start to finish.</p></details>
+    <details class="faq-item"><summary>What camera gear and equipment do you shoot with?</summary><p>I shoot with professional cinema/mirrorless cameras, gimbals for smooth walkthroughs, wireless mics for crisp interviews, and portable lighting for clean indoor results.</p></details>
+    <details class="faq-item"><summary>How far in advance should I book a shoot in Dubai?</summary><p>Booking 3–7 days ahead is ideal to lock in your date and lighting window, though last-minute shoots can often be arranged depending on availability.</p></details>
+    <details class="faq-item"><summary>How long does a typical shoot take?</summary><p>Most property tours and social media shoots take 1.5 to 3 hours. Larger corporate, clinic, or event productions are scheduled as half-day or full-day shoots.</p></details>
+    <details class="faq-item"><summary>Can you direct on-camera talent or real estate agents?</summary><p>Definitely. I guide posing, pacing, camera movement, and delivery on set so anyone on camera feels relaxed and natural.</p></details>
+    <details class="faq-item"><summary>Do you film outside Dubai?</summary><p>Yes—I’m based in Dubai and available for shoots across the UAE, including Abu Dhabi and Sharjah, with travel arranged in advance.</p></details>
+    <details class="faq-item"><summary>How do I send my footage for edit-only projects?</summary><p>Share a Google Drive, Dropbox, or WeTransfer link via WhatsApp or email.</p></details>
+    <details class="faq-item"><summary>Can you match a style we already use?</summary><p>Yes. Send one or two reference videos and I’ll align the pacing, captions, color, and feel to your brand.</p></details>
   </div>
 </section>
 
@@ -941,10 +934,8 @@
     <g transform="translate(105 255) rotate(8)"><rect y="30" width="130" height="80" rx="6" /><path d="M0 30V5h130v25M25 5L10 30M65 5L50 30M105 5L90 30" /></g>
     <g transform="translate(865 295)"><circle r="60" /><circle r="28" /><path d="M0-60L24-14M52-30L24 14M52 30L0 28M0 60L-24 14M-52 30L-24-14M-52-30L0-28" /></g>
   </svg>
-
   <h2 id="contact-heading">Let’s make <em>something</em></h2>
   <p class="availability">Available for new projects</p>
-
   <div class="actions">
     <a class="contact-link" href="mailto:amirnaveed.dxb@gmail.com">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
@@ -964,15 +955,10 @@
 <footer>
   <span>© 2026 Amir Naveed. Videographer &amp; Video Editor, Dubai.</span>
   <div class="footer-links">
-    <a href="#work">Work</a>
-    <a href="#services">Services</a>
-    <a href="#about">About</a>
-    <a href="#faq">FAQ</a>
-    <a href="mailto:amirnaveed.dxb@gmail.com">Email</a>
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="mailto:amirnaveed.dxb@gmail.com">Email</a>
   </div>
 </footer>
 
-<!-- iPhone-style Liquid Glass Popup -->
 <div class="ios-popup" id="iosPopup" aria-hidden="true">
   <div class="ios-popup-card" id="iosPopupCard">
     <div class="ios-popup-topbar">
@@ -982,20 +968,54 @@
       </div>
       <button class="ios-popup-btn ios-popup-close" id="iosPopupClose" type="button" aria-label="Close video">×</button>
     </div>
-    <video id="iosPopupVideo" playsinline loop></video>
-    <span class="ios-popup-hint" id="iosPopupHint">Tap to stop</span>
+    <div class="ios-popup-stage">
+      <video id="iosPopupVideo" playsinline loop></video>
+      <span class="ios-popup-hint" id="iosPopupHint">Tap to stop</span>
+    </div>
+    <div class="ios-popup-dock">
+      <div class="ios-popup-meta">
+        <p class="ios-popup-title" id="iosPopupTitle">Real Estate Reel</p>
+        <p class="ios-popup-sub" id="iosPopupSub">1 of 11</p>
+      </div>
+      <div class="ios-popup-controls" role="group" aria-label="Video controls">
+        <button class="ios-ctrl-btn" id="iosPrevBtn" type="button" aria-label="Previous video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="ios-ctrl-btn" id="iosNextBtn" type="button" aria-label="Next video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="ios-ctrl-btn" id="iosShareBtn" type="button" aria-label="Share video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+        <button class="ios-ctrl-btn" id="iosDockClose" type="button" aria-label="Close video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const resetToTop = () => window.scrollTo(0, 0);
   addEventListener('pageshow', resetToTop);
   if (!location.hash) resetToTop();
 
-  const works = document.querySelectorAll('.work');
+  const heroCover = document.getElementById('heroCoverVideo');
+  const playHeroCover = () => {
+    if (!heroCover) return;
+    heroCover.muted = true;
+    heroCover.defaultMuted = true;
+    heroCover.playsInline = true;
+    heroCover.play().catch(() => {});
+  };
+  if (heroCover) {
+    ['loadedmetadata', 'canplay', 'pageshow'].forEach(ev => addEventListener(ev, playHeroCover, { passive: true }));
+    addEventListener('touchstart', playHeroCover, { passive: true, once: true });
+    playHeroCover();
+  }
+
+  const works = [...document.querySelectorAll('.work')];
   const cardVideos = [...document.querySelectorAll('.work video')];
   const buttons = document.querySelectorAll('.filters button');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1004,7 +1024,6 @@
     { duration: 650, delay, easing: 'ease-out', fill: 'backwards' }
   );
 
-  // Mobile menu toggle
   const menuBtn = document.getElementById('menuBtn');
   const navLinks = document.getElementById('navLinks');
   menuBtn.addEventListener('click', () => {
@@ -1018,18 +1037,15 @@
     menuBtn.textContent = '☰';
   }));
 
-  // Keep all card videos playing muted continuously (like showreel)
   function playMutedCards(except = null) {
+    playHeroCover();
     cardVideos.forEach(v => {
       if (v === except) return;
-      v.muted = true;
-      v.defaultMuted = true;
-      v.playsInline = true;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
       if (v.paused) v.play().catch(() => {});
     });
   }
 
-  // Mobile poster/frame fallback so cards never stay blank if autoplay is delayed
   works.forEach(work => {
     const v = work.querySelector('video');
     if (!v || v.getAttribute('poster')) return;
@@ -1038,11 +1054,9 @@
       if (captured || !v.videoWidth || !v.videoHeight) return;
       try {
         const c = document.createElement('canvas');
-        c.width = 360;
-        c.height = Math.round(360 * (v.videoHeight / v.videoWidth));
+        c.width = 360; c.height = Math.round(360 * (v.videoHeight / v.videoWidth));
         c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
-        v.poster = c.toDataURL('image/jpeg', 0.72);
-        captured = true;
+        v.poster = c.toDataURL('image/jpeg', 0.72); captured = true;
       } catch (_) {}
     };
     v.addEventListener('loadedmetadata', () => {
@@ -1052,11 +1066,10 @@
     v.addEventListener('loadeddata', capturePoster, { once: true });
   });
 
-  // Filtering
   function applyFilter(filter) {
     buttons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
     works.forEach(work => work.hidden = filter !== 'all' && work.dataset.cat !== filter);
-    document.querySelector('.empty').hidden = [...works].some(work => !work.hidden);
+    document.querySelector('.empty').hidden = works.some(work => !work.hidden);
     document.querySelectorAll('.work:not([hidden])').forEach((work, i) => {
       work.classList.remove('wait');
       if (!calm) rise(work, i * 60);
@@ -1064,16 +1077,23 @@
     playMutedCards();
   }
   buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
-  document.querySelectorAll('[data-jump]').forEach(link => {
-    link.addEventListener('click', () => applyFilter(link.dataset.jump));
-  });
+  document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('click', () => applyFilter(link.dataset.jump)));
 
   const popup = document.getElementById('iosPopup');
   const popupVideo = document.getElementById('iosPopupVideo');
   const popupClose = document.getElementById('iosPopupClose');
   const popupPlay = document.getElementById('iosPopupPlay');
   const popupMute = document.getElementById('iosPopupMute');
+  const popupTitle = document.getElementById('iosPopupTitle');
+  const popupSub = document.getElementById('iosPopupSub');
+  const prevBtn = document.getElementById('iosPrevBtn');
+  const nextBtn = document.getElementById('iosNextBtn');
+  const shareBtn = document.getElementById('iosShareBtn');
+  const dockCloseBtn = document.getElementById('iosDockClose');
   let holdTimer = null;
+  let activeWorkIndex = -1;
+
+  const visibleWorks = () => works.filter(w => !w.hidden);
 
   const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
@@ -1081,179 +1101,143 @@
   const ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
 
   function syncPopupButtons() {
-    const paused = popupVideo.paused;
-    popupPlay.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
-    popupPlay.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    popupPlay.innerHTML = popupVideo.paused ? ICON_PLAY : ICON_PAUSE;
+    popupPlay.setAttribute('aria-label', popupVideo.paused ? 'Play video' : 'Pause video');
+    popupMute.innerHTML = popupVideo.muted ? ICON_MUTE : ICON_SOUND;
+    popupMute.setAttribute('aria-label', popupVideo.muted ? 'Unmute video' : 'Mute video');
+  }
 
-    const muted = popupVideo.muted;
-    popupMute.innerHTML = muted ? ICON_MUTE : ICON_SOUND;
-    popupMute.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+  function syncPopupMeta(workEl) {
+    const list = visibleWorks();
+    activeWorkIndex = list.indexOf(workEl);
+    const title = workEl.querySelector('.work-overlay strong')?.textContent || 'Video Reel';
+    const sub = workEl.querySelector('.work-overlay span')?.textContent || '';
+    popupTitle.textContent = title;
+    popupSub.textContent = `${sub ? sub + ' · ' : ''}${activeWorkIndex + 1} of ${list.length}`;
+  }
+
+  function stepPopup(delta) {
+    const list = visibleWorks();
+    if (!list.length) return;
+    const nextIndex = (activeWorkIndex + delta + list.length) % list.length;
+    openPopupFromCard(list[nextIndex], popup.classList.contains('fullscreen') ? 'full' : 'hold');
   }
 
   const showreelVideo = document.querySelector('#showreel video');
-  if (showreelVideo) {
-    showreelVideo.addEventListener('play', () => {
-      popupVideo.pause();
-      playMutedCards();
-    });
-  }
+  if (showreelVideo) showreelVideo.addEventListener('play', () => { popupVideo.pause(); playMutedCards(); });
 
-  function openPopup(src, mode = 'hold') {
+  function openPopupFromCard(workEl, mode = 'full') {
+    const src = workEl.dataset.src;
+    if (!src) return;
     if (showreelVideo) showreelVideo.pause();
     if (navigator.vibrate) navigator.vibrate(15);
-
+    if (mode === 'full') {
+      popup.classList.add('fullscreen');
+      popupVideo.setAttribute('controls', ''); popupVideo.controls = true;
+    } else {
+      popup.classList.remove('fullscreen');
+      popupVideo.removeAttribute('controls'); popupVideo.controls = false;
+    }
+    syncPopupMeta(workEl);
     popupVideo.src = src;
     popupVideo.currentTime = 0;
     popupVideo.muted = false;
     popupVideo.volume = 1;
     syncPopupButtons();
-
-    if (mode === 'full') {
-      popup.classList.add('fullscreen');
-      popupVideo.setAttribute('controls', '');
-      popupVideo.controls = true;
-    } else {
-      popup.classList.remove('fullscreen');
-      popupVideo.removeAttribute('controls');
-      popupVideo.controls = false;
-    }
-
+    popupVideo.play().catch(() => {});
     popup.classList.add('active');
     popup.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    popupVideo.play().catch(() => {});
   }
 
   function closePopup() {
     popupVideo.pause();
     popup.classList.remove('active', 'fullscreen');
     popup.setAttribute('aria-hidden', 'true');
-    popupVideo.removeAttribute('controls');
-    popupVideo.controls = false;
+    popupVideo.removeAttribute('controls'); popupVideo.controls = false;
     document.body.style.overflow = '';
     playMutedCards();
     setTimeout(() => {
-      if (!popup.classList.contains('active')) {
-        popupVideo.removeAttribute('src');
-        popupVideo.load();
-      }
+      if (!popup.classList.contains('active')) { popupVideo.removeAttribute('src'); popupVideo.load(); }
     }, 380);
   }
 
-  popupPlay.addEventListener('click', e => {
+  prevBtn.addEventListener('click', e => { e.stopPropagation(); stepPopup(-1); });
+  nextBtn.addEventListener('click', e => { e.stopPropagation(); stepPopup(1); });
+  dockCloseBtn.addEventListener('click', e => { e.stopPropagation(); closePopup(); });
+  shareBtn.addEventListener('click', async e => {
     e.stopPropagation();
-    if (popupVideo.paused) popupVideo.play().catch(() => {});
-    else popupVideo.pause();
-    syncPopupButtons();
+    const current = visibleWorks()[activeWorkIndex];
+    const url = current ? new URL(current.dataset.src, location.href).href : location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: popupTitle.textContent, url }); return; } catch (_) {}
+    }
+    navigator.clipboard?.writeText(url).catch(() => {});
   });
 
-  popupMute.addEventListener('click', e => {
-    e.stopPropagation();
-    popupVideo.muted = !popupVideo.muted;
-    syncPopupButtons();
-  });
-
+  popupPlay.addEventListener('click', e => { e.stopPropagation(); if (popupVideo.paused) popupVideo.play().catch(() => {}); else popupVideo.pause(); syncPopupButtons(); });
+  popupMute.addEventListener('click', e => { e.stopPropagation(); popupVideo.muted = !popupVideo.muted; syncPopupButtons(); });
+  popupVideo.addEventListener('click', e => { e.stopPropagation(); if (popupVideo.paused) popupVideo.play().catch(() => {}); else popupVideo.pause(); syncPopupButtons(); });
   popupVideo.addEventListener('play', syncPopupButtons);
   popupVideo.addEventListener('pause', syncPopupButtons);
   popupVideo.addEventListener('volumechange', syncPopupButtons);
-
-  popupClose.addEventListener('click', e => {
-    e.stopPropagation();
-    closePopup();
-  });
-
-  popup.addEventListener('click', e => {
-    if (!popup.classList.contains('fullscreen') || e.target === popup) {
-      closePopup();
-    }
-  });
-
+  popupClose.addEventListener('click', e => { e.stopPropagation(); closePopup(); });
+  popup.addEventListener('click', e => { if (e.target === popup) closePopup(); });
   addEventListener('keydown', e => {
-    if (e.key === 'Escape' && popup.classList.contains('active')) closePopup();
+    if (!popup.classList.contains('active')) return;
+    if (e.key === 'Escape') closePopup();
+    if (e.key === 'ArrowLeft') stepPopup(-1);
+    if (e.key === 'ArrowRight') stepPopup(1);
   });
 
   works.forEach(work => {
     const cardVideo = work.querySelector('video');
-    let didLongPress = false;
-    let moved = false;
-    let startX = 0;
-    let startY = 0;
-
-    cardVideo.addEventListener('play', () => {
-      cardVideo.muted = true;
-    });
-
-    const cancelHold = () => {
-      work.classList.remove('pressing');
-      clearTimeout(holdTimer);
-    };
-
+    let didLongPress = false, moved = false, startX = 0, startY = 0;
+    cardVideo.addEventListener('play', () => { cardVideo.muted = true; });
+    const cancelHold = () => { work.classList.remove('pressing'); clearTimeout(holdTimer); };
     work.addEventListener('pointerdown', e => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      didLongPress = false;
-      moved = false;
-      startX = e.clientX;
-      startY = e.clientY;
+      didLongPress = false; moved = false; startX = e.clientX; startY = e.clientY;
       work.classList.add('pressing');
       clearTimeout(holdTimer);
-
       holdTimer = setTimeout(() => {
         if (moved) return;
-        didLongPress = true;
-        work.classList.remove('pressing');
-        openPopup(work.dataset.src, 'hold');
+        didLongPress = true; work.classList.remove('pressing');
+        openPopupFromCard(work, 'hold');
       }, 100);
     });
-
     work.addEventListener('pointermove', e => {
-      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
-        moved = true;
-        cancelHold();
-      }
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 10) { moved = true; cancelHold(); }
     });
-
     work.addEventListener('pointerup', cancelHold);
     work.addEventListener('pointerleave', cancelHold);
     work.addEventListener('pointercancel', cancelHold);
     work.addEventListener('contextmenu', e => e.preventDefault());
-
     work.addEventListener('click', () => {
-      if (didLongPress) {
-        didLongPress = false;
-        return;
-      }
-      openPopup(work.dataset.src, 'full');
+      if (didLongPress) { didLongPress = false; return; }
+      openPopupFromCard(work, 'full');
     });
   });
 
   playMutedCards();
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) playMutedCards();
-  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) playMutedCards(); });
   addEventListener('touchstart', () => playMutedCards(), { passive: true, once: true });
 
-  // About reveal
-  new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('shown', e.isIntersecting)),
-    { threshold: 0.2 }).observe(document.querySelector('#about'));
+  new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('shown', e.isIntersecting)), { threshold: 0.2 }).observe(document.querySelector('#about'));
 
-  // Scroll reveals
   if (!calm) {
     const reveal = new IntersectionObserver(entries => {
       entries.filter(e => e.isIntersecting).forEach((e, i) => {
-        e.target.classList.remove('wait');
-        rise(e.target, i * 80);
-        reveal.unobserve(e.target);
+        e.target.classList.remove('wait'); rise(e.target, i * 80); reveal.unobserve(e.target);
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('section:not(.hero) h2, .filters, .work, .service-card, .process-step, .job, .faq-item')
       .forEach(el => { el.classList.add('wait'); reveal.observe(el); });
   }
 
-  // Per-section large ambient icons (fade & drift on scroll)
   (() => {
     const sections = document.querySelectorAll('#showreel, #work, #services, #process, #about, #experience, #faq');
     if (!sections.length) return;
-
     const glyphs = [
       '<svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="56" height="32" rx="6"/><path d="M20 12l5-8h14l5 8"/><circle cx="32" cy="28" r="10"/></svg>',
       '<svg viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="42" height="28" rx="5"/><path d="M46 17l18-8v26l-18-8z"/></svg>',
@@ -1263,49 +1247,30 @@
     const anims = ['anim-float', 'anim-drift', 'anim-spin'];
     const isMobile = window.innerWidth < 760;
     const rand = (min, max) => min + Math.random() * (max - min);
-
     const spots = [
       [{ left: '4%', top: '12%' }, { left: '78%', top: '52%' }],
       [{ left: '80%', top: '10%' }, { left: '5%', top: '58%' }, { left: '68%', top: '72%' }],
       [{ left: '6%', top: '18%' }, { left: '82%', top: '62%' }]
     ];
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        entry.target.classList.toggle('in-view', entry.isIntersecting);
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
-
+    const io = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting)), { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
     let g = 0;
     sections.forEach((sec, idx) => {
-      const layer = document.createElement('div');
-      layer.className = 'sec-icons';
-      layer.setAttribute('aria-hidden', 'true');
-
-      const layout = spots[idx % spots.length];
-      layout.forEach(pos => {
-        const el = document.createElement('div');
-        const anim = anims[Math.floor(Math.random() * anims.length)];
+      const layer = document.createElement('div'); layer.className = 'sec-icons'; layer.setAttribute('aria-hidden', 'true');
+      spots[idx % spots.length].forEach(pos => {
+        const el = document.createElement('div'); const anim = anims[Math.floor(Math.random() * anims.length)];
         const size = Math.round(isMobile ? rand(85, 130) : rand(115, 180));
-        el.className = `sec-icon ${anim}`;
-        el.innerHTML = glyphs[g++ % glyphs.length];
-        el.style.width = `${size}px`;
-        el.style.height = `${size}px`;
-        el.style.left = pos.left;
-        el.style.top = pos.top;
+        el.className = `sec-icon ${anim}`; el.innerHTML = glyphs[g++ % glyphs.length];
+        el.style.width = `${size}px`; el.style.height = `${size}px`; el.style.left = pos.left; el.style.top = pos.top;
         el.style.setProperty('--rot', `${Math.round(rand(-18, 18))}deg`);
         el.style.setProperty('--dur', `${rand(anim === 'anim-spin' ? 24 : 9, anim === 'anim-spin' ? 38 : 16).toFixed(1)}s`);
         el.style.setProperty('--delay', `${(-rand(0, 6)).toFixed(1)}s`);
         el.style.setProperty('--icon-opacity', (isMobile ? rand(0.13, 0.2) : rand(0.08, 0.14)).toFixed(2));
         layer.appendChild(el);
       });
-
-      sec.prepend(layer);
-      io.observe(sec);
+      sec.prepend(layer); io.observe(sec);
     });
   })();
 
-  // Progress bar
   const bar = document.querySelector('.bar');
   addEventListener('scroll', () => {
     const max = document.documentElement.scrollHeight - innerHeight;
