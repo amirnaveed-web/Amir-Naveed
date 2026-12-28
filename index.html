@@ -543,10 +543,17 @@
     .menu-btn { display: inline-flex; min-height: 42px; align-items: center; }
     .hero { min-height: 0; padding-top: 86px; padding-bottom: 48px; }
     .hero .cover {
-      position: static; width: 100%; height: auto; max-width: none; max-height: none;
-      object-fit: contain; margin-bottom: 24px; border-radius: 16px;
+      position: relative;
+      display: block;
+      width: 100%; height: auto; max-width: none; max-height: 62vh;
+      object-fit: cover; margin-bottom: 24px; border-radius: 16px;
+      -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 58%, transparent 100%);
     }
-    .hero::after { display: none; }
+    .hero::after {
+      display: block;
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.55) 68%, #000 100%);
+    }
     .stats { grid-template-columns: repeat(2, 1fr); padding: 20px 22px; }
     .process-grid { grid-template-columns: 1fr; }
     #about { grid-template-columns: 1fr; }
@@ -981,6 +988,13 @@
 </div>
 
 <script>
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  const resetToTop = () => window.scrollTo(0, 0);
+  addEventListener('pageshow', resetToTop);
+  if (!location.hash) resetToTop();
+
   const works = document.querySelectorAll('.work');
   const cardVideos = [...document.querySelectorAll('.work video')];
   const buttons = document.querySelectorAll('.filters button');
