@@ -250,7 +250,7 @@
   }
   .filters button:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.45); }
 
-  /* Liquid Glass Video Cards */
+  /* Liquid Glass Video Cards with Bottom Gradient & Overlay Text */
   .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; touch-action: pan-y; }
   .work {
     cursor: pointer; border-radius: 22px; overflow: hidden;
@@ -266,10 +266,22 @@
   .work:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.38); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 0 34px rgba(245, 16, 28, 0.35); }
   .work.pressing { transform: scale(0.94); border-color: var(--red); }
   .work[hidden] { display: none; }
-  .work-media { position: relative; background: linear-gradient(160deg, #1b1b20 0%, #0d0d10 100%); aspect-ratio: 9/16; overflow: hidden; }
+  .work-media {
+    position: relative;
+    background: linear-gradient(160deg, #1b1b20 0%, #0d0d10 100%);
+    aspect-ratio: 9/16;
+    overflow: hidden;
+  }
+  .work-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.84) 100%);
+    pointer-events: none;
+  }
   .work video { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; pointer-events: none; }
   .work-duration {
-    position: absolute; bottom: 10px; right: 10px;
+    position: absolute; top: 10px; right: 10px; z-index: 2;
     padding: 4px 10px; border-radius: 99px;
     background: rgba(15, 15, 18, 0.55);
     backdrop-filter: blur(14px) saturate(160%);
@@ -277,8 +289,26 @@
     border: 1px solid rgba(255,255,255,0.22);
     font-size: 0.78rem; font-weight: 700;
   }
-  .work-meta { padding: 12px 16px; }
-  .work-meta p { margin: 0; color: #d4d4d8; font-size: 0.86rem; }
+  .work-overlay {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .work-overlay strong {
+    display: block;
+    font-size: 0.96rem;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .work-overlay span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: rgba(244, 244, 245, 0.82);
+  }
 
   /* Liquid Glass Services / Process / Experience / FAQ Cards */
   .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
@@ -560,7 +590,10 @@
 </nav>
 
 <section class="hero">
-  <video class="cover" src="video%201.mp4" autoplay muted loop playsinline></video>
+  <video class="cover" autoplay muted loop playsinline>
+    <source src="cover.mp4" type="video/mp4">
+    <source src="Cover.mp4" type="video/mp4">
+  </video>
   <h1>Stories that <em>keep</em> you watching.</h1>
   <p class="hero-sub">I turn raw footage and concepts into real estate reels, corporate films, healthcare stories, and AI-powered visual content.</p>
   <div>
@@ -586,7 +619,9 @@
 
 <section id="work">
   <h2>Video <em>Work</em></h2>
-  <p class="section-lead">Tap to open with controls &amp; sound. Touch &amp; hold to preview in 80% popup; tap again to stop.</p>
+  <p class="section-lead">
+    Selected commercial reels, property walkthroughs, and AI-assisted visuals edited for Dubai brands, agents, and campaigns—built to hook viewers fast and hold attention through the final frame.
+  </p>
   <div class="filters">
     <button class="active" data-filter="all">All</button>
     <button data-filter="realestate">Real Estate</button>
@@ -603,8 +638,11 @@
           <source src="shahzad%201.mp4" type="video/mp4"><source src="Shahzad%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:30</span>
+        <div class="work-overlay">
+          <strong>Real Estate Reel</strong>
+          <span>Vertical edit · Dubai</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="shahzad-2" data-cat="realestate" data-src="shahzad%202.mp4">
@@ -613,8 +651,11 @@
           <source src="shahzad%202.mp4" type="video/mp4"><source src="Shahzad%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:28</span>
+        <div class="work-overlay">
+          <strong>Real Estate Reel</strong>
+          <span>Vertical edit · Dubai</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="shahzad-3" data-cat="realestate" data-src="Shahzad%203.mp4">
@@ -623,8 +664,11 @@
           <source src="Shahzad%203.mp4" type="video/mp4"><source src="shahzad%203.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:35</span>
+        <div class="work-overlay">
+          <strong>Real Estate Reel</strong>
+          <span>Vertical edit · Dubai</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Real Estate · Vertical Reel</p></div>
     </div>
 
     <div class="work" data-id="kin-1" data-cat="realestate" data-src="kin%201.mp4">
@@ -633,8 +677,11 @@
           <source src="kin%201.mp4" type="video/mp4"><source src="Kin%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:32</span>
+        <div class="work-overlay">
+          <strong>Property Tour</strong>
+          <span>Real Estate · Dubai</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Real Estate · Property Tour</p></div>
     </div>
 
     <div class="work" data-id="ai-1" data-cat="ai" data-src="ai%201.mp4">
@@ -643,8 +690,11 @@
           <source src="ai%201.mp4" type="video/mp4"><source src="ai1.mp4" type="video/mp4"><source src="Ai%201.mp4" type="video/mp4"><source src="AI%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:24</span>
+        <div class="work-overlay">
+          <strong>AI Transformation</strong>
+          <span>Concept reel · Motion</span>
+        </div>
       </div>
-      <div class="work-meta"><p>AI · Transformation Reel</p></div>
     </div>
 
     <div class="work" data-id="ai-2" data-cat="ai" data-src="ai%202.mp4">
@@ -653,8 +703,11 @@
           <source src="ai%202.mp4" type="video/mp4"><source src="ai2.mp4" type="video/mp4"><source src="Ai%202.mp4" type="video/mp4"><source src="AI%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:20</span>
+        <div class="work-overlay">
+          <strong>Architectural Motion</strong>
+          <span>AI visual · Vertical</span>
+        </div>
       </div>
-      <div class="work-meta"><p>AI · Architectural Motion</p></div>
     </div>
 
     <div class="work" data-id="ai-3" data-cat="ai" data-src="ai%203.mp4">
@@ -663,8 +716,11 @@
           <source src="ai%203.mp4" type="video/mp4"><source src="ai3.mp4" type="video/mp4"><source src="Ai%203.mp4" type="video/mp4"><source src="AI%203.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:26</span>
+        <div class="work-overlay">
+          <strong>Creative Visual</strong>
+          <span>AI concept · Reel</span>
+        </div>
       </div>
-      <div class="work-meta"><p>AI · Creative Visual</p></div>
     </div>
 
     <div class="work" data-id="other-1" data-cat="other" data-src="other%201.mp4">
@@ -673,8 +729,11 @@
           <source src="other%201.mp4" type="video/mp4"><source src="Other%201.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:22</span>
+        <div class="work-overlay">
+          <strong>Social Reel</strong>
+          <span>Other · Vertical edit</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
 
     <div class="work" data-id="other-2" data-cat="other" data-src="other%202.mp4">
@@ -683,8 +742,11 @@
           <source src="other%202.mp4" type="video/mp4"><source src="Other%202.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:25</span>
+        <div class="work-overlay">
+          <strong>Social Reel</strong>
+          <span>Other · Vertical edit</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
 
     <div class="work" data-id="other-4" data-cat="other" data-src="other%204.mp4">
@@ -693,8 +755,11 @@
           <source src="other%204.mp4" type="video/mp4"><source src="Other%204.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:25</span>
+        <div class="work-overlay">
+          <strong>Social Reel</strong>
+          <span>Other · Vertical edit</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
 
     <div class="work" data-id="other-5" data-cat="other" data-src="other%205.mp4">
@@ -703,8 +768,11 @@
           <source src="other%205.mp4" type="video/mp4"><source src="Other%205.mp4" type="video/mp4">
         </video>
         <span class="work-duration">0:25</span>
+        <div class="work-overlay">
+          <strong>Social Reel</strong>
+          <span>Other · Vertical edit</span>
+        </div>
       </div>
-      <div class="work-meta"><p>Other · Social Reel</p></div>
     </div>
   </div>
   <p class="empty" hidden>Coming soon.</p>
